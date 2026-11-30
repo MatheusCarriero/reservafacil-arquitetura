@@ -135,40 +135,30 @@ O projeto considera especialmente relevantes:
 
 A seleção definitiva, a relação com a ISO/IEC 25010:2023, as métricas e os trade-offs serão detalhados na documentação específica de atributos de qualidade.
 
+
+
 ## 1.11. Situação atual do desenvolvimento
 
-Na etapa inicial, foram preparados:
+**Atualização: 30/11/2026.**
 
-- A aplicação FastAPI com a rota `GET /health`.
-- A estrutura de pacotes das camadas arquiteturais.
-- Modelos de domínio para usuários, salas e solicitações de reserva.
-- Contratos compartilhados utilizando `Protocol`.
-- Estruturas para representar eventos de reservas.
-- Testes automatizados iniciais.
-- Configuração do Ruff e do GitHub Actions.
-- O ADR-0001.
-- Um diagrama C4 inicial de componentes.
+O desenvolvimento do ReservaFácil está sendo realizado de forma incremental, com divisão de responsabilidades entre os cinco integrantes.
 
-**As funcionalidades completas de persistência, reservas, políticas e notificações ainda dependem dos módulos em desenvolvimento.**
+### Estrutura e arquitetura integradas
 
-Os trabalhos iniciais estão publicados nos seguintes Pull Requests:
+- PR #1 — Estrutura inicial e configuração de qualidade: integrado à `main`.
+- PR #7 — Arquitetura em camadas, modelos e contratos do domínio: integrado à `main`.
+- PR #14 — Plano de testes de integração: integrado à `main`.
 
-- [PR #1 — Estrutura inicial](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/1).
-- [PR #7 — Arquitetura e contratos](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/7).
+A aplicação possui uma estrutura inicial em FastAPI, contratos compartilhados, modelos de domínio e testes automatizados. O plano de integração está documentado, mas seus cenários ainda não foram implementados.
 
-Na atualização de 11/11/2026, ambos aguardavam revisão e integração.
+### Entregas em revisão
 
-### Evidências técnicas iniciais
+- PR #8 — Contexto acadêmico e matriz de requisitos: em atualização e revisão.
+- PR #13 — SQLite e cadastros: implementação publicada, aguardando correções e revisão final.
+- PRs #9 a #12 — Observer e observabilidade: implementações publicadas, aguardando revisão e integração.
 
-- [Inicialização da API e endpoint de saúde](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/00b28b17241867cd405046c12030b39c28a8872a/app/main.py#L1-L12).
-- [Modelos de domínio](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/00b28b17241867cd405046c12030b39c28a8872a/app/domain/modelos.py#L1-L30).
-- [Contratos compartilhados](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/00b28b17241867cd405046c12030b39c28a8872a/app/domain/contratos.py#L1-L50).
-- [Testes automatizados do domínio](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/00b28b17241867cd405046c12030b39c28a8872a/tests/test_domain.py#L1-L82).
+### Módulos ainda não integrados
 
-## 1.12. Considerações finais
+As funcionalidades completas de persistência SQLite, gerenciamento de reservas, políticas Strategy, padrão State e mecanismos Observer ainda não estão integradas à `main`.
 
-O ReservaFácil foi planejado para demonstrar como decisões arquiteturais influenciam a organização e a evolução de uma aplicação.
-
-Mais do que desenvolver uma API funcional, o projeto busca apresentar uma estrutura de software fundamentada, com divisão clara de responsabilidades, documentação verificável e testes automatizados.
-
-A implementação ocorrerá de maneira incremental, respeitando os contratos compartilhados e as responsabilidades dos integrantes.
+As entregas serão consideradas concluídas somente após revisão, aprovação dos testes aplicáveis e integração à branch principal.
