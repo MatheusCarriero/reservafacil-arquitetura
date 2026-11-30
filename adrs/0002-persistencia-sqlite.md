@@ -59,15 +59,21 @@ Descartados porque não oferecem, por si só, as garantias relacionais e restri�
 - [Configuração de isolamento dos testes](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/e6a5c677b3d1c5908811f41bbc78917054fca7cf/tests/conftest.py)
 - [Testes de persistência](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/e6a5c677b3d1c5908811f41bbc78917054fca7cf/tests/test_persistencia.py)
 - [Testes da API de cadastros](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/e6a5c677b3d1c5908811f41bbc78917054fca7cf/tests/test_api_cadastros.py)
+- [Refatoração da exceção de e-mail duplicado](https://github.com/MatheusCarriero/reservafacil-arquitetura/commit/f63f3497a9b9c32150bd297323f64c4e298b7fd7)
+- [Exceções do domínio](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/f63f3497a9b9c32150bd297323f64c4e298b7fd7/app/domain/excecoes.py)
+- [API de usuários refatorada](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/f63f3497a9b9c32150bd297323f64c4e298b7fd7/app/api/usuarios.py)
 
 ## Validação após revisão
+
 
 - Fechamento explícito das conexões SQLite.
 - Commit e rollback das transações.
 - Isolamento do banco de dados durante os testes.
 - Testes automatizados de fechamento, rollback e isolamento.
 - Branch atualizada com a main.
+- Exceção EmailJaCadastradoError centralizada no domínio.
+- Remoção da dependência direta da API em relação à exceção da infraestrutura.
+- Melhoria do desacoplamento entre camadas, respeitando o DIP.
 - Pytest: 18 testes aprovados, nenhuma falha e um aviso de depreciação.
 - Ruff: nenhuma violação encontrada.
-- Formatação: 30 arquivos validados.
-
+- Formatação: 31 arquivos validados.
