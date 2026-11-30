@@ -2,7 +2,7 @@
 
 ## Status
 
-Aceito para implementação — associado à Issue #2. A integração deverá ser revisada no Pull Request desta entrega.
+Aceito para implementação — associado à Issue #3. A integração deverá ser revisada no Pull Request desta entrega.
 
 ## Contexto
 
@@ -47,10 +47,13 @@ Descartados porque não oferecem, por si só, as garantias relacionais e restri�
 
 ## Evidências de implementação
 
-- Esquema e conexões: `app/infrastructure/database.py`.
-- Repositório de usuários: `app/infrastructure/repositorios/repositorio_usuarios_sqlite.py`.
-- Repositório de salas: `app/infrastructure/repositorios/repositorio_salas_sqlite.py`.
-- Contratos: `app/domain/contratos.py`.
-- Testes: `tests/test_persistencia.py` e `tests/test_api_cadastros.py`.
+- [Issue #3 — Persistência e cadastros](https://github.com/MatheusCarriero/reservafacil-arquitetura/issues/3)
+- [Pull Request #13](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/13)
+- [Commit inicial da implementação](https://github.com/MatheusCarriero/reservafacil-arquitetura/commit/a4161e9)
+- [Esquema e conexões SQLite](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/a4161e9/app/infrastructure/database.py)
+- [Repositório de usuários](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/a4161e9/app/infrastructure/repositorios/repositorio_usuarios_sqlite.py)
+- [Repositório de salas](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/a4161e9/app/infrastructure/repositorios/repositorio_salas_sqlite.py)
+- [Contratos do domínio](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/a4161e9/app/domain/contratos.py)
+- [Testes de persistência](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/a4161e9/tests/test_persistencia.py)
+- [Testes da API de cadastros](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/a4161e9/tests/test_api_cadastros.py)
 
-O link permanente com hash do commit e o número do Pull Request devem ser preenchidos após o commit desta implementação.

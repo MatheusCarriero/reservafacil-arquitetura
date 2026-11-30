@@ -1,3 +1,5 @@
+import sqlite3
+
 import pytest
 
 from app.infrastructure.database import Database
@@ -68,3 +70,25 @@ def test_listar_salas_ativas(database):
     sala = repositorio.criar("Sala ativa", 8)
 
     assert repositorio.listar(apenas_ativas=True) == [sala]
+
+
+def test_conexao_e_fechada_apos_uso(database):
+    with database.conectar() as connection:
+        connection.execute("SELECT 1")
+
+    with pytest.raises(sqlite3.ProgrammingError):
+        connection.execute("SELECT 1")
+
+
+def test_transacao_desfeita_em_caso_de_erro(database):
+    with pytest.raises(RuntimeError):
+        with database.conectar() as connection:
+            connection.execute(
+                "INSERT INTO usuarios (nome, email) VALUES (?, ?)",
+                ("Ana", "ana@exemplo.com"),
+            )
+            raise RuntimeError("Erro simulado")
+
+    repositorio = RepositorioUsuariosSQLite(database)
+
+    assert repositorio.listar() == []

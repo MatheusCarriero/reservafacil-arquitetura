@@ -1,4 +1,6 @@
 import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 SCHEMA = """
@@ -39,15 +41,31 @@ class Database:
     def __init__(self, database_path: str | Path) -> None:
         self.database_path = str(database_path)
 
-    def conectar(self) -> sqlite3.Connection:
+    @contextmanager
+    def conectar(self) -> Iterator[sqlite3.Connection]:
         connection = sqlite3.connect(self.database_path)
-        connection.row_factory = sqlite3.Row
-        connection.execute("PRAGMA foreign_keys = ON")
-        return connection
+
+        try:
+            connection.row_factory = sqlite3.Row
+            connection.execute("PRAGMA foreign_keys = ON")
+
+            yield connection
+
+            connection.commit()
+
+        except BaseException:
+            connection.rollback()
+            raise
+
+        finally:
+            connection.close()
 
     def inicializar(self) -> None:
         if self.database_path != ":memory:":
-            Path(self.database_path).parent.mkdir(parents=True, exist_ok=True)
+            Path(self.database_path).parent.mkdir(
+                parents=True,
+                exist_ok=True,
+            )
 
         with self.conectar() as connection:
             connection.executescript(SCHEMA)

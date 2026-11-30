@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 
 from app.api.dependencies import (
+    obter_database,
     obter_repositorio_salas,
     obter_repositorio_usuarios,
 )
@@ -64,3 +65,15 @@ def test_endpoint_retorna_409_para_email_duplicado(tmp_path):
         assert resposta.status_code == 409
     finally:
         app.dependency_overrides.clear()
+
+
+def test_api_utiliza_banco_temporario(tmp_path):
+    with TestClient(app) as client:
+        assert client.get("/health").status_code == 200
+
+        database = obter_database()
+
+        assert database.database_path == str(tmp_path / "reservafacil.db")
+
+        assert client.get("/usuarios").json() == []
+        assert client.get("/salas").json() == []
