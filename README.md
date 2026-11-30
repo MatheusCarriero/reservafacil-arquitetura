@@ -13,7 +13,7 @@ de horários e aplicando regras de negócio.
 
 - Python 3.13
 - FastAPI
-- SQLite (planejado)
+- SQLite (`sqlite3`)
 - Ruff
 - Pytest
 
