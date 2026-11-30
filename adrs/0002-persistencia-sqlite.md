@@ -50,10 +50,24 @@ Descartados porque não oferecem, por si só, as garantias relacionais e restri�
 - [Issue #3 — Persistência e cadastros](https://github.com/MatheusCarriero/reservafacil-arquitetura/issues/3)
 - [Pull Request #13](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/13)
 - [Commit inicial da implementação](https://github.com/MatheusCarriero/reservafacil-arquitetura/commit/a4161e9)
-- [Esquema e conexões SQLite](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/a4161e9/app/infrastructure/database.py)
-- [Repositório de usuários](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/a4161e9/app/infrastructure/repositorios/repositorio_usuarios_sqlite.py)
-- [Repositório de salas](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/a4161e9/app/infrastructure/repositorios/repositorio_salas_sqlite.py)
-- [Contratos do domínio](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/a4161e9/app/domain/contratos.py)
-- [Testes de persistência](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/a4161e9/tests/test_persistencia.py)
-- [Testes da API de cadastros](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/a4161e9/tests/test_api_cadastros.py)
+- [Commit das correções solicitadas na revisão](https://github.com/MatheusCarriero/reservafacil-arquitetura/commit/4035bed)
+- [Versão validada após integração com a main](https://github.com/MatheusCarriero/reservafacil-arquitetura/commit/e6a5c677b3d1c5908811f41bbc78917054fca7cf)
+- [Esquema e gerenciamento de conexões SQLite](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/e6a5c677b3d1c5908811f41bbc78917054fca7cf/app/infrastructure/database.py)
+- [Repositório de usuários](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/e6a5c677b3d1c5908811f41bbc78917054fca7cf/app/infrastructure/repositorios/repositorio_usuarios_sqlite.py)
+- [Repositório de salas](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/e6a5c677b3d1c5908811f41bbc78917054fca7cf/app/infrastructure/repositorios/repositorio_salas_sqlite.py)
+- [Contratos do domínio](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/e6a5c677b3d1c5908811f41bbc78917054fca7cf/app/domain/contratos.py)
+- [Configuração de isolamento dos testes](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/e6a5c677b3d1c5908811f41bbc78917054fca7cf/tests/conftest.py)
+- [Testes de persistência](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/e6a5c677b3d1c5908811f41bbc78917054fca7cf/tests/test_persistencia.py)
+- [Testes da API de cadastros](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/e6a5c677b3d1c5908811f41bbc78917054fca7cf/tests/test_api_cadastros.py)
+
+## Validação após revisão
+
+- Fechamento explícito das conexões SQLite.
+- Commit e rollback das transações.
+- Isolamento do banco de dados durante os testes.
+- Testes automatizados de fechamento, rollback e isolamento.
+- Branch atualizada com a main.
+- Pytest: 18 testes aprovados, nenhuma falha e um aviso de depreciação.
+- Ruff: nenhuma violação encontrada.
+- Formatação: 30 arquivos validados.
 
