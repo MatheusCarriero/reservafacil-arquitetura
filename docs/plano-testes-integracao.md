@@ -149,12 +149,38 @@ Os integrantes responsáveis pelos módulos deverão apoiar a preparação dos c
 
 O planejamento dos testes não substitui os testes unitários que cada integrante deverá implementar.
 
+
 ## 9. Situação atual
 
-**Status: Planejado.**
+**Status: Planejamento documentado; testes de integração ainda não implementados.**
 
-A estrutura inicial e os contratos do domínio foram publicados no PR #7.
+### Estrutura e arquitetura
 
-As implementações de SQLite, reservas, Strategy, State e Observer ainda dependem das entregas dos integrantes responsáveis.
+- PR #1 — Estrutura inicial: integrado à `main`.
+- PR #7 — Arquitetura e contratos: integrado à `main`.
+- PR #8 — Contexto acadêmico e matriz de requisitos: aguardando integração.
 
-Este documento será atualizado conforme essas implementações forem integradas.
+### Desenvolvimento dos módulos
+
+- Integrante 2 — SQLite e cadastros: implementação pendente de integração.
+- Integrante 3 — Reservas e State: implementação pendente de integração.
+- Integrante 4 — Strategy e SOLID: implementação pendente de integração.
+- Integrante 5 — Observer e observabilidade: PRs #9, #10, #11 e #12 publicados, aguardando revisão e integração.
+
+### Próximas atividades
+
+Os testes de integração serão implementados quando os módulos necessários estiverem disponíveis.
+
+As prioridades serão verificar:
+
+- Persistência e recuperação de dados no SQLite.
+- Criação e cancelamento de reservas.
+- Prevenção de conflitos de horários, inclusive em solicitações concorrentes.
+- Execução das políticas Strategy.
+- Transições de estados das reservas.
+- Publicação dos eventos Observer.
+- Funcionamento dos endpoints e mecanismos de observabilidade.
+
+As funcionalidades ainda não integradas à `main` não serão consideradas concluídas.
+
+O plano será atualizado conforme os Pull Requests forem revisados e integrados.
