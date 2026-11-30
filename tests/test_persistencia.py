@@ -2,12 +2,12 @@ import sqlite3
 
 import pytest
 
+from app.domain.excecoes import EmailJaCadastradoError
 from app.infrastructure.database import Database
 from app.infrastructure.repositorios.repositorio_salas_sqlite import (
     RepositorioSalasSQLite,
 )
 from app.infrastructure.repositorios.repositorio_usuarios_sqlite import (
-    EmailJaCadastradoError,
     RepositorioUsuariosSQLite,
 )
 

@@ -5,10 +5,8 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 from app.api.dependencies import obter_repositorio_usuarios
 from app.domain.contratos import RepositorioUsuarios
+from app.domain.excecoes import EmailJaCadastradoError
 from app.domain.modelos import Usuario
-from app.infrastructure.repositorios.repositorio_usuarios_sqlite import (
-    EmailJaCadastradoError,
-)
 
 router = APIRouter(prefix="/usuarios", tags=["Usuarios"])
 

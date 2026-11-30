@@ -1,11 +1,8 @@
 import sqlite3
 
+from app.domain.excecoes import EmailJaCadastradoError
 from app.domain.modelos import Usuario
 from app.infrastructure.database import Database
-
-
-class EmailJaCadastradoError(ValueError):
-    """Indica que o e-mail ja pertence a outro usuario."""
 
 
 class RepositorioUsuariosSQLite:
