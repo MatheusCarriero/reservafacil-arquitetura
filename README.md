@@ -114,6 +114,7 @@ O workflow em `.github/workflows/ci.yml` executa as verificações automaticamen
 ## Documentação arquitetural
 
 - [Contexto e visão geral](docs/1-contexto.md)
+- [Princípios SOLID no código](docs/4-solid.md)
 - [Matriz de requisitos acadêmicos](docs/matriz-requisitos.md)
 - [Plano de testes de integração](docs/plano-testes-integracao.md)
 - [Atributos de qualidade — ISO/IEC 25010:2023](docs/atributos-qualidade.md)

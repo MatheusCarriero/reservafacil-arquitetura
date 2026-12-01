@@ -73,13 +73,13 @@ Arquivo: `app/application/servico_reservas.py` (PR #24)
 
 Link permanente: [app/application/servico_reservas.py, linhas 172-185](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/app/application/servico_reservas.py#L172-L185)
 
-As três políticas da Issue #5 foram adicionadas sem nenhuma alteração nesse método. A escolha das políticas fica em `obter_politicas_reserva()`:
+O laço sobre as políticas não conhece nenhuma classe concreta. Incluir, remover ou trocar uma política não exige alterar esse método: a escolha fica em `obter_politicas_reserva()`. O método foi reescrito uma única vez, na refatoração descrita na seção 4.6, para rodar dentro da transação, e não por causa de uma política nova.
 
 Link permanente: [app/api/dependencies.py, linhas 57-79](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/app/api/dependencies.py#L57-L79)
 
 O mesmo princípio aparece no padrão State. A classe base `EstadoReserva` bloqueia todas as transições, e um novo estado é uma nova subclasse que sobrescreve só o que permite.
 
-Link permanente: [app/domain/estados_reserva.py, linhas 28-66](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/9236cbef2b2aef87a2f321ce2eb1b9ee45e517bb/app/domain/estados_reserva.py#L28-L66)
+Link permanente: [app/domain/estados_reserva.py, linhas 28-67](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/9236cbef2b2aef87a2f321ce2eb1b9ee45e517bb/app/domain/estados_reserva.py#L28-L67)
 
 **Efeito:**
 
@@ -123,7 +123,7 @@ Os estados seguem a mesma regra. Toda subclasse de `EstadoReserva` devolve uma n
 
 ## 4.4 ISP — Princípio da Segregação de Interfaces
 
-**Onde:** os contratos em `app/domain/contratos.py` são pequenos e separados por responsabilidade, em vez de uma interface única de "repositório" ou de "serviços".
+**Onde:** os contratos de políticas e de eventos em `app/domain/contratos.py` têm um ou dois métodos cada, separados por papel, em vez de uma interface única de "serviços".
 
 Arquivo: `app/domain/contratos.py`
 
@@ -146,12 +146,14 @@ class PublicadorEventosReserva(Protocol):
     def publicar(self, evento: EventoReserva) -> None: ...
 ```
 
-Link permanente: [app/domain/contratos.py, linhas 18-84](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/app/domain/contratos.py#L18-L84)
+Link permanente: [app/domain/contratos.py, linhas 69-84](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/app/domain/contratos.py#L69-L84)
 
 **Efeito:**
 
 - Uma política implementa apenas `validar`, e um observador apenas `notificar`. Nenhuma classe precisa implementar métodos que não usa.
-- O `ServicoReservas` depende de `RepositorioUsuarios` e `RepositorioSalas` só para consultar a existência de registros. Ele não fica acoplado aos métodos de reserva desses módulos.
+- Quem publica eventos depende só de `PublicadorEventosReserva`, e não precisa saber quais observadores existem nem como eles notificam.
+
+**Limite da evidência:** os repositórios são divididos por agregado (`RepositorioUsuarios`, `RepositorioSalas` e `RepositorioReservas`), mas cada um é mais largo do que o uso que o `ServicoReservas` faz dele. O serviço usa apenas `obter` dos repositórios de usuários e de salas, que também oferecem `criar` e `listar`. Por isso, a evidência de ISP está nos contratos de políticas e de eventos, e não nos repositórios (ver seção 4.7).
 - Os testes criam observadores e políticas falsos com um único método (`ObservadorGravador`, `PoliticaQueRejeita`).
 
 ## 4.5 DIP — Princípio da Inversão de Dependências
@@ -183,8 +185,43 @@ Link permanente: [app/api/dependencies.py, linhas 72-79](https://github.com/Math
 - `app/application/servico_reservas.py` não importa nada de `app/infrastructure/`. Trocar o SQLite por outro banco exigiria uma nova implementação de `RepositorioReservas`, sem alterar o serviço (ver ADR-0001 e ADR-0002).
 - O relógio também é uma dependência injetada. Por isso, as regras de horário ("não reservar no passado", "cancelar antes do início") são testadas com um relógio fixo, sem depender da hora real.
 
-## 4.6 Limitações
+## 4.6 Refatoração realizada: políticas dentro da transação
+
+Durante a Issue #5, o código de aplicação das políticas foi refatorado (PR #24).
+
+**Antes** (commit `9236cbe`): o serviço contava as reservas ativas em uma consulta separada e aplicava as políticas antes de chamar o repositório.
+
+```python
+    def _aplicar_politicas(self, solicitacao: SolicitacaoReserva) -> None:
+        if not self._politicas:
+            return
+        contexto = ContextoPoliticaReserva(
+            quantidade_reservas_ativas_usuario=(
+                self._reservas.contar_ativas_por_usuario(solicitacao.usuario_id)
+            ),
+        )
+        for politica in self._politicas:
+            politica.validar(solicitacao, contexto)
+```
+
+Link permanente: [app/application/servico_reservas.py, linhas 169-178](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/9236cbef2b2aef87a2f321ce2eb1b9ee45e517bb/app/application/servico_reservas.py#L169-L178)
+
+**Depois** (commit `be27550`): o serviço entrega ao repositório uma função que aplica as políticas, e o repositório a executa dentro do `BEGIN IMMEDIATE`, com a contagem feita na mesma transação.
+
+Links permanentes: [servico_reservas.py, linhas 172-185](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/app/application/servico_reservas.py#L172-L185) e [repositorio_reservas_sqlite.py, linhas 54-82](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/app/infrastructure/repositorios/repositorio_reservas_sqlite.py#L54-L82)
+
+**Code smell removido:** condição de corrida entre a leitura da contagem e a gravação (*check-then-act*). Duas requisições simultâneas liam a mesma contagem e ambas passavam pelo limite.
+
+**Princípios envolvidos:**
+
+- O **DIP** foi preservado: o serviço continua sem conhecer o SQLite, porque recebe só o contrato `RepositorioReservas`, que ganhou um parâmetro opcional.
+- O **SRP** ficou mais claro: o repositório cuida da atomicidade, e o serviço cuida de quais regras aplicar.
+- O **OCP** foi mantido: as políticas continuam plugáveis.
+
+**Efeito medido:** o teste `test_limite_e_respeitado_com_pedidos_simultaneos` dispara 8 pedidos simultâneos com limite 1. Com a versão antiga, as políticas ficavam fora da trava; com um pequeno atraso para tornar a corrida reproduzível, o teste falhou em 10 de 10 execuções. Com a versão nova, passou em 10 de 10.
+
+## 4.7 Limitações
 
 - O `ServicoReservas` ainda reúne vários casos de uso (criar, cancelar, concluir e consultar). Se crescer, pode ser dividido por caso de uso, o que reforçaria o SRP.
-- O `RepositorioReservas` tem métodos de leitura e de escrita no mesmo contrato. Uma divisão em leitura e escrita seria possível, mas hoje não há consumidor que precise só de uma das partes.
+- Os repositórios são mais largos que o uso do `ServicoReservas`: ele só consulta usuários e salas, mas os contratos também oferecem criação e listagem. Uma divisão em contratos de leitura e de escrita reforçaria o ISP. Hoje ela não foi feita porque as rotas de cadastro usam os mesmos contratos.
 - A composição em `dependencies.py` usa os valores padrão das políticas no código. Eles ainda não podem ser configurados por variável de ambiente.
