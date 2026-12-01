@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from datetime import datetime
 from typing import Protocol
 
@@ -10,6 +11,8 @@ from app.domain.modelos import (
     SolicitacaoReserva,
     Usuario,
 )
+
+ValidadorContextoReserva = Callable[[ContextoPoliticaReserva], None]
 
 
 class RepositorioUsuarios(Protocol):
@@ -41,6 +44,7 @@ class RepositorioReservas(Protocol):
     def criar_se_disponivel(
         self,
         solicitacao: SolicitacaoReserva,
+        validar_contexto: ValidadorContextoReserva | None = None,
     ) -> int | None: ...
 
     def obter(self, reserva_id: int) -> Reserva | None: ...

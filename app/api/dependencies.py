@@ -1,8 +1,15 @@
 import os
+from datetime import timedelta
 from functools import lru_cache
 from pathlib import Path
 
-from app.application.servico_reservas import ServicoReservas
+from app.application.servico_reservas import ServicoReservas, relogio_utc
+from app.domain.contratos import PoliticaReserva
+from app.domain.politicas_reserva import (
+    PoliticaAntecedenciaMaxima,
+    PoliticaDuracaoMaxima,
+    PoliticaLimiteReservasAtivas,
+)
 from app.infrastructure.database import Database
 from app.infrastructure.observador_log import ObservadorLogReserva
 from app.infrastructure.publicador_eventos import PublicadorEventosEmMemoria
@@ -47,10 +54,26 @@ def obter_publicador_eventos() -> PublicadorEventosEmMemoria:
     return publicador
 
 
+DURACAO_MAXIMA_RESERVA = timedelta(hours=4)
+LIMITE_RESERVAS_ATIVAS_POR_USUARIO = 3
+ANTECEDENCIA_MAXIMA_RESERVA = timedelta(days=90)
+
+
+def obter_politicas_reserva() -> tuple[PoliticaReserva, ...]:
+    # Ponto unico de configuracao das estrategias: incluir ou trocar uma
+    # politica nao exige alterar o ServicoReservas.
+    return (
+        PoliticaDuracaoMaxima(DURACAO_MAXIMA_RESERVA),
+        PoliticaLimiteReservasAtivas(LIMITE_RESERVAS_ATIVAS_POR_USUARIO),
+        PoliticaAntecedenciaMaxima(ANTECEDENCIA_MAXIMA_RESERVA, relogio_utc),
+    )
+
+
 def obter_servico_reservas() -> ServicoReservas:
     return ServicoReservas(
         reservas=obter_repositorio_reservas(),
         usuarios=obter_repositorio_usuarios(),
         salas=obter_repositorio_salas(),
         publicador=obter_publicador_eventos(),
+        politicas=obter_politicas_reserva(),
     )
