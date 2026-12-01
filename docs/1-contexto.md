@@ -135,23 +135,24 @@ A justificativa, os critérios de avaliação, os trade-offs e as evidências es
 
 ## 1.11. Situação atual do desenvolvimento
 
-**Atualização: 30/11/2026 (horário de Brasília).**
+**Atualização: 01/12/2026 (horário de Brasília).**
 
 O ReservaFácil possui a arquitetura em camadas, a persistência SQLite, os cadastros, as rotas de reservas e os mecanismos de observabilidade integrados à `main`.
 
-**Entregas já integradas:**
+**Entregas integradas à `main` antes desta finalização:**
 
-- PRs #1, #7 e #8 — estrutura inicial, arquitetura e documentação acadêmica.
-- PRs #13 e #14 — persistência, cadastros e plano de testes.
-- PRs #9 a #12 — Observer, logs estruturados e health check detalhado.
-- PRs #17 a #20 — entidade Reserva, State, repositório SQLite, serviço/API e documentação.
-- PR #16 — diagramas C4 de contexto/contêineres, ADR-0004 e padrão transversal.
-- PR #21 — README com funcionalidades e orientações de execução.
+- PRs #1, #7 e #8 — estrutura, arquitetura, contexto e requisitos.
+- PRs #9 a #12, #16 e #19 — Observer, logging, saúde, diagramas e eventos.
+- PRs #13, #14, #17 a #21 — cadastros, SQLite, serviço e testes de reservas, State e documentação.
+- PRs #22 e #27 — atributos de qualidade e Clean Code.
+- PRs #23, #25, #26 e #29 — Strategy, princípios SOLID e ADR-0005; Issue #5 encerrada.
 
-**Pendências em andamento:**
+**Finalização desta proposta:**
 
-- Issue #5 — políticas Strategy, ADR-0005 e evidências de SOLID publicadas nos PRs #23, #25, #26 e #29, aguardando revisão e integração.
-- Issue #6 — conectar o observador de notificações internas ao fluxo principal da API.
-- Completar a documentação acadêmica de qualidade, trade-offs, evidências e a validação final do projeto.
+- Registro do observador de notificações internas na composição da API e teste de criação/cancelamento.
+- Diagrama de classes Observer, atualização do C4 de componentes e guia de implantação.
+- Atualização da rastreabilidade e revisão das limitações.
+
+**A conferir na entrega:** aprovação do CI após o merge, contribuições dos cinco integrantes e renderização dos diagramas Mermaid.
 
 O projeto possui testes automatizados de reservas, persistência e eventos; não foram realizadas medições de desempenho, disponibilidade contínua ou testes de produção.

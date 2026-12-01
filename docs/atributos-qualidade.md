@@ -8,7 +8,7 @@ A referência é a **ISO/IEC 25010:2023 — Product quality model**, cujo modelo
 
 Referência oficial: [ISO/IEC 25010:2023 — ISO](https://www.iso.org/standard/78176.html).
 
-A seleção representa uma **priorização acadêmica**, e não uma certificação de conformidade com a norma. A análise reflete o estado do código integrado até o PR #21.
+A seleção representa uma **priorização acadêmica**, e não uma certificação de conformidade com a norma. A análise considera a arquitetura integrada, incluindo State, Strategy e Observer; o desempenho continua sem mensuração quantitativa.
 
 ## 2. Características selecionadas
 
@@ -136,8 +136,7 @@ Os testes de desempenho precisam registrar ambiente, volume de dados, número de
 
 ## 7. Pendências para a entrega final
 
-- Integrar e testar as políticas concretas **Strategy** e consolidar evidências dos cinco princípios SOLID (Issue #5).
-- Integrar o observador de notificações internas ao fluxo principal da API e validar a notificação (Issue #6).
+- Strategy e SOLID já foram integrados e documentados; o Observer de notificações internas também foi conectado ao fluxo da API, com [teste de integração](../tests/test_integracao_notificacoes.py).
 - Definir se serão realizados ensaios básicos de desempenho; até lá, manter o atributo como **prioritário, mas não medido**.
 - Verificar se a matriz de requisitos, o README e os demais documentos estão coerentes com a situação final das Issues e dos PRs.
 - Não apresentar testes funcionais como certificação de conformidade ISO/IEC 25010:2023.

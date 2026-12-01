@@ -1,6 +1,6 @@
 # ADR-0005 — Políticas de reserva com Strategy
 
-**Status:** Proposto para aceitação — implementação nos PRs #23 e #29.
+**Status:** Implementado — políticas Strategy na `main` (PRs #23 e #29), com documentação no PR #26.
 
 **Data:** 30/11/2026
 

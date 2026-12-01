@@ -2,7 +2,7 @@
 
 ## Status
 
-Aceito para implementação — associado à Issue #3. A integração deverá ser revisada no Pull Request desta entrega.
+Implementado — persistência SQLite integrada à `main` (PR #13).
 
 ## Contexto
 

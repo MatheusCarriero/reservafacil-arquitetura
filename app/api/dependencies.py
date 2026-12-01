@@ -12,6 +12,7 @@ from app.domain.politicas_reserva import (
 )
 from app.infrastructure.database import Database
 from app.infrastructure.observador_log import ObservadorLogReserva
+from app.infrastructure.observador_notificacao import ObservadorNotificacaoInterna
 from app.infrastructure.publicador_eventos import PublicadorEventosEmMemoria
 from app.infrastructure.repositorios.repositorio_reservas_sqlite import (
     RepositorioReservasSQLite,
@@ -48,9 +49,15 @@ def obter_repositorio_reservas() -> RepositorioReservasSQLite:
 
 
 @lru_cache
+def obter_observador_notificacao() -> ObservadorNotificacaoInterna:
+    return ObservadorNotificacaoInterna()
+
+
+@lru_cache
 def obter_publicador_eventos() -> PublicadorEventosEmMemoria:
     publicador = PublicadorEventosEmMemoria()
     publicador.registrar(ObservadorLogReserva())
+    publicador.registrar(obter_observador_notificacao())
     return publicador
 
 

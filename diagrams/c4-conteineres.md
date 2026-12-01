@@ -26,7 +26,7 @@ C4Container
 
 - A API (`app/main.py`) e o `GET /health` existem desde o PR #1.
 - A persistência SQLite já contempla usuários, salas e reservas. O serviço e as rotas de reservas foram integrados no PR #19, usando o repositório de reservas do PR #18.
-- O serviço publica eventos de criação e cancelamento (PR #19), consumidos **dentro** do mesmo contêiner por observadores em memória (PRs #9 e #10). A API registra o observador de log; o de notificações internas ainda não é registrado. Não há fila nem serviço externo.
+- O serviço publica eventos de criação e cancelamento (PR #19), consumidos **dentro** do mesmo contêiner por observadores em memória (PRs #9 e #10). A API registra os observadores de log e notificações internas no mesmo publicador. Não há fila nem serviço externo.
 - Os logs saem pelo `StreamHandler` do módulo `logging`, que por padrão escreve em `stderr`, e são ativados na inicialização da aplicação.
 - O health check detalhado ainda não verifica o banco de dados.
 

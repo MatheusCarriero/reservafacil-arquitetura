@@ -3,7 +3,7 @@
 
 ## Status
 
-Proposto — aguardando revisão e aprovação.
+Implementado — arquitetura integrada à `main` (PR #7).
 
 ## Contexto
 

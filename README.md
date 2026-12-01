@@ -34,7 +34,7 @@ A decisão e suas alternativas estão documentadas no [ADR-0001](adrs/0001-estru
 ### Padrões de projeto
 
 - **State — implementado:** controla transições entre os estados `ativa`, `cancelada` e `concluida` de uma reserva. Consulte o [ADR-0003](adrs/0003-servico-reservas-e-state.md) e o [diagrama de classes](diagrams/classes-state-reserva.md).
-- **Observer — implementado:** publica eventos de criação e cancelamento de reservas para observadores registrados. O fluxo principal registra o observador de log; o observador de notificações internas existe, mas sua conexão à API ainda está pendente. Consulte o [ADR-0004](adrs/0004-observer-e-observabilidade.md).
+- **Observer — implementado:** publica eventos de criação e cancelamento de reservas para observadores registrados. O fluxo principal registra o observador de log e o observador de notificações internas, verificados por teste de integração da API. As mensagens permanecem somente em memória. Consulte o [ADR-0004](adrs/0004-observer-e-observabilidade.md).
 - **Strategy — implementado:** políticas de reserva intercambiáveis (duração máxima de 4 horas, até 3 reservas ativas por usuário e antecedência máxima de 90 dias), aplicadas pelo serviço de reservas dentro da transação de criação. Consulte o [ADR-0005](adrs/0005-politicas-reserva-strategy.md) e o [diagrama de classes](diagrams/classes-strategy-politicas.md).
 
 ## Requisitos e instalação
@@ -88,16 +88,7 @@ O banco SQLite é inicializado automaticamente. Por padrão, é utilizado `data/
 
 Na criação de uma reserva, é necessário informar `usuario_id`, `sala_id`, `inicio` e `fim`. As datas devem conter indicação de fuso horário. O sistema impede horários sobrepostos para a mesma sala e permite períodos consecutivos sem sobreposição.
 
-**Exemplo de corpo JSON para `POST /reservas`:**
-
-```json
-{
-  "usuario_id": 1,
-  "sala_id": 1,
-  "inicio": "2030-01-10T14:00:00-03:00",
-  "fim": "2030-01-10T15:00:00-03:00"
-}
-```
+**Exemplo executável:** consulte o [guia de implantação](docs/implantacao.md), que gera datas futuras dinamicamente e demonstra o uso via PowerShell. As políticas limitam reservas a **4 horas**, **3 reservas ativas por usuário** e **90 dias de antecedência**.
 
 Para testar a criação, cadastre primeiro um usuário e uma sala. A criação depende de ambos existirem e de a sala estar ativa.
 
@@ -116,6 +107,8 @@ O workflow em `.github/workflows/ci.yml` executa as verificações automaticamen
 - [Contexto e visão geral](docs/1-contexto.md)
 - [Princípios SOLID no código](docs/4-solid.md)
 - [Matriz de requisitos acadêmicos](docs/matriz-requisitos.md)
+- [Guia de implantação e demonstração local](docs/implantacao.md)
+- [Revisão final e evidências](docs/revisao-final.md)
 - [Plano de testes de integração](docs/plano-testes-integracao.md)
 - [Atributos de qualidade — ISO/IEC 25010:2023](docs/atributos-qualidade.md)
 - [Evidências de Clean Code](docs/clean-code.md)
@@ -131,6 +124,7 @@ O workflow em `.github/workflows/ci.yml` executa as verificações automaticamen
 - [Diagrama de sequência das reservas](diagrams/sequencia-reservas.md)
 - [Diagrama de classes State](diagrams/classes-state-reserva.md)
 - [Diagrama de classes Strategy](diagrams/classes-strategy-politicas.md)
+- [Diagrama de classes Observer](diagrams/classes-observer-reservas.md)
 
 ## Organização e colaboração
 
@@ -140,8 +134,8 @@ O trabalho é acompanhado por Issues e Pull Requests no GitHub. As alterações 
 
 ## Situação do projeto
 
-**Atualizado em 30/11/2026.** A API, a persistência SQLite, os cadastros, o serviço de reservas, o padrão State, o publicador Observer, o logging JSON, os health checks e os diagramas arquiteturais estão integrados à `main`.
+**Atualizado em 01/12/2026.** A API, a persistência SQLite, os cadastros, o serviço de reservas, o padrão State, o publicador Observer, o logging JSON, os health checks e os diagramas arquiteturais estão integrados à `main`.
 
-**Pendências principais:** registro do observador de notificações internas na configuração da API e revisão acadêmica final (atributos de qualidade, evidências e documentação complementar).
+**Verificações finais:** conferir CI após o merge, renderização dos diagramas e evidências de colaboração dos cinco integrantes. Desempenho e disponibilidade em produção não foram medidos.
 
 O projeto tem finalidade acadêmica e não deve ser tratado como um serviço pronto para produção.

@@ -1,6 +1,6 @@
 # ADR-0004 — Observer e observabilidade
 
-**Status:** Proposto para aceitação — PRs #9 a #12 e #19 integrados; integração do observador de notificações internas na API ainda pendente.
+**Status:** Implementado — Observer e observabilidade integrados; composição dos dois observadores concluída nesta finalização.
 
 **Data:** 30/11/2026
 
@@ -25,7 +25,7 @@ Os contratos já existiam em `app/domain/contratos.py` (PR #7): `ObservadorReser
 
 1. **Publicador síncrono em memória.** `PublicadorEventosEmMemoria` guarda a lista de observadores e entrega cada evento a todos, em ordem de registro.
 2. **Falha isolada por observador.** Se um observador lançar exceção, o erro é registrado com `logger.exception()` e os demais observadores continuam recebendo o evento.
-3. **Dois observadores independentes.** `ObservadorLogReserva` grava o evento em log com os dados em campos separados (`extra`). `ObservadorNotificacaoInterna` monta uma mensagem por tipo de evento e a guarda para consulta. Ambos estão implementados, mas a configuração atual da API registra apenas `ObservadorLogReserva`.
+3. **Dois observadores independentes.** `ObservadorLogReserva` grava o evento em log com os dados em campos separados (`extra`). `ObservadorNotificacaoInterna` monta uma mensagem por tipo de evento e a guarda para consulta. Ambos estão implementados e registrados no publicador configurado na API, sem dependência do serviço em relação às classes concretas.
 4. **Logs estruturados em JSON com a biblioteca padrão.** `FormatadorJson` e `configurar_logging()` fazem cada registro sair como uma linha JSON, incluindo campos extras e traceback. A configuração é ativada no `lifespan` de `app/main.py`, antes da inicialização do banco.
 5. **Health check detalhado em rota separada.** `GET /health/detalhes` informa status, horário em UTC e tempo de atividade. O `GET /health` original não foi alterado, porque o teste existente exige a resposta exata `{"status": "ok"}`.
 
@@ -58,9 +58,9 @@ Os contratos já existiam em `app/domain/contratos.py` (PR #7): `ObservadorReser
 
 ## Pendências
 
-- O serviço de reservas já publica `reserva.criada` e `reserva.cancelada` após a persistência (PR #19). Ainda é necessário registrar `ObservadorNotificacaoInterna` no publicador configurado na API, caso as notificações internas façam parte do fluxo principal.
+- O serviço de reservas publica `reserva.criada` e `reserva.cancelada` após a persistência (PR #19). O publicador da API registra os observadores de log e de notificação interna; o fluxo foi validado por [teste de integração](../tests/test_integracao_notificacoes.py).
 - Verificação do banco no health check. A persistência SQLite já existe (Integrante 2), mas `GET /health/detalhes` ainda não a consulta.
-- Vincular os atributos de qualidade escolhidos pelo grupo (ISO/IEC 25010:2023) a esta decisão, quando forem definidos.
+- Os atributos de qualidade já foram documentados em [atributos-qualidade.md](../docs/atributos-qualidade.md); permanecem sem medição quantitativa de desempenho e disponibilidade.
 
 ## Evidências
 
@@ -226,4 +226,7 @@ O serviço de reservas publica `reserva.criada` após inserir uma reserva e `res
 
 - [Criação e publicação de evento, PR #19](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/7e9741316ad2a6880cea710bf59558794cc99a02/app/application/servico_reservas.py#L59-L84).
 - [Cancelamento e publicação de evento, PR #19](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/7e9741316ad2a6880cea710bf59558794cc99a02/app/application/servico_reservas.py#L115-L122).
-- [Configuração atual do publicador na API](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/7e9741316ad2a6880cea710bf59558794cc99a02/app/api/dependencies.py#L43-L55): somente o observador de log é registrado.
+- [Configuração atual do publicador na API](../app/api/dependencies.py): os dois observadores são registrados.
+- [Teste de integração das notificações internas](../tests/test_integracao_notificacoes.py): criação e cancelamento de reserva geram mensagens sem envio externo e sem persistência das notificações.
+
+[Diagrama de classes Observer](../diagrams/classes-observer-reservas.md).

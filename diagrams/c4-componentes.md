@@ -1,52 +1,50 @@
-
 # C4 — Componentes do ReservaFácil
 
-## Estado atual da arquitetura
+## Escopo
 
-Este diagrama representa os componentes já criados
-na branch `feat/arquitetura-contratos`.
+Diagrama de componentes do **backend real** do ReservaFácil, após a integração de State, Strategy, Observer e SQLite. É um monolito modular, sem frontend e sem fila de mensagens.
 
 ```mermaid
 C4Component
-    title ReservaFácil - Componentes atuais do Backend
+    title ReservaFacil - Componentes do Backend
 
-    Container_Boundary(backend, "Backend ReservaFácil") {
-        Component(api, "Aplicação FastAPI", "Python / FastAPI", "Inicializa a API em app/main.py")
-
-        Component(health, "Health Check", "FastAPI", "Disponibiliza GET /health")
-
-        Component(modelos, "Modelos do Domínio", "Python / dataclasses", "Usuario, Sala, SolicitacaoReserva e ContextoPoliticaReserva")
-
-        Component(contratos, "Contratos do Domínio", "Python / Protocol", "Interfaces de repositórios, políticas e eventos")
-
-        Component(eventos, "Eventos de Reserva", "Python", "Tipos e dados dos eventos de reserva")
+    Container_Boundary(backend, "Backend FastAPI") {
+        Component(rotas, "Rotas HTTP", "FastAPI", "Usuarios, salas, reservas e health")
+        Component(composicao, "Composicao de dependencias", "Python", "Repositorio, politicas e observadores")
+        Component(servico, "ServicoReservas", "Application", "Cria, cancela, conclui e consulta reservas")
+        Component(dominio, "Modelos e State", "Domain", "Entidades e transicoes de status")
+        Component(politicas, "Politicas Strategy", "Domain", "Duracao, limite e antecedencia")
+        Component(repositorios, "Repositorios SQLite", "Infrastructure", "Persistencia e controle transacional")
+        Component(publicador, "Publicador de eventos", "Observer", "Distribui eventos em memoria")
+        Component(log, "Observador de log", "Logging", "Emite logs estruturados")
+        Component(notificacao, "Observador de notificacao", "Observer", "Guarda mensagens em memoria")
     }
 
-    Rel(api, health, "chamada", "HTTP interno")
-    Rel(contratos, modelos, "chamada", "Referências de tipos Python")
-    Rel(contratos, eventos, "chamada", "Referências de tipos Python")
+    Rel(rotas, composicao, "Obtem dependencias")
+    Rel(rotas, servico, "Executa casos de uso")
+    Rel(composicao, repositorios, "Configura")
+    Rel(composicao, politicas, "Registra")
+    Rel(composicao, publicador, "Registra observadores")
+    Rel(servico, dominio, "Utiliza regras de estado")
+    Rel(servico, politicas, "Valida conforme contrato")
+    Rel(servico, repositorios, "Persiste via contratos")
+    Rel(servico, publicador, "Publica eventos")
+    Rel(publicador, log, "Notifica")
+    Rel(publicador, notificacao, "Notifica")
 ```
 
-## Componentes previstos
+O arquivo SQLite não é um serviço remoto: ele está no mesmo ambiente de execução. As rotas HTTP e os demais componentes são partes do mesmo processo FastAPI.
 
-Ainda serão implementados pelos demais integrantes:
+## Evidências por camada
 
-- API de cadastros de usuários e salas.
-- Serviços de aplicação para reservas.
-- Repositórios concretos de SQLite.
-- Políticas de reserva com Strategy.
-- Controle de estados com State.
-- Publicador e observadores de eventos.
+| Camada | Código | Responsabilidade |
+|---|---|---|
+| API | [`app/api/reservas.py`](../app/api/reservas.py), [`app/api/dependencies.py`](../app/api/dependencies.py) | Rotas, tradução de erros e composição |
+| Application | [`app/application/servico_reservas.py`](../app/application/servico_reservas.py) | Casos de uso e publicação de eventos |
+| Domain | [`app/domain/modelos.py`](../app/domain/modelos.py), [`app/domain/estados_reserva.py`](../app/domain/estados_reserva.py) | Entidades e State |
+| Domain | [`app/domain/politicas_reserva.py`](../app/domain/politicas_reserva.py) | Políticas Strategy |
+| Infrastructure | [`app/infrastructure/repositorios/repositorio_reservas_sqlite.py`](../app/infrastructure/repositorios/repositorio_reservas_sqlite.py) | Transações e SQL |
+| Infrastructure | [`app/infrastructure/publicador_eventos.py`](../app/infrastructure/publicador_eventos.py) | Distribuição de eventos Observer |
+| Infrastructure | [`app/infrastructure/observador_log.py`](../app/infrastructure/observador_log.py), [`app/infrastructure/observador_notificacao.py`](../app/infrastructure/observador_notificacao.py) | Observadores concretos |
 
-Esses componentes serão incorporados ao diagrama
-conforme seus respectivos Pull Requests forem integrados.
-
-## Evidências iniciais
-
-- `app/main.py`
-- `app/domain/modelos.py`
-- `app/domain/contratos.py`
-- `app/domain/eventos.py`
-
-Os links permanentes para o código serão adicionados
-após a revisão e integração dos Pull Requests.
+**Benefício:** responsabilidades claras e troca de implementações por contratos. **Custo:** mais arquivos e indireção, com Observer síncrono e persistência SQLite local. Consulte [ADR-0001](../adrs/0001-estrutura-geral.md) e [ADR-0004](../adrs/0004-observer-e-observabilidade.md).

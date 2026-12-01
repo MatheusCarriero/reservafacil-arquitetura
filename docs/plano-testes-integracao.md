@@ -213,7 +213,7 @@ O planejamento dos testes não substitui os testes unitários que cada integrant
 
 **Atualização: 30/11/2026.**
 
-**Status:** estrutura, SQLite, cadastros, State, reservas e Observer integrados à `main`. Políticas Strategy publicadas nos PRs #23 e #29, aguardando revisão.
+**Status:** estrutura, SQLite, cadastros, State, Strategy, reservas e Observer integrados à `main` até o PR #29. Esta finalização complementa as evidências de integração das notificações internas na API.
 
 - Estrutura e arquitetura: PRs #1 e #7 integrados.
 - Persistência e cadastros: PR #13 integrado.
