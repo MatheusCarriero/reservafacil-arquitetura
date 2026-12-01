@@ -92,7 +92,7 @@ Descartada porque o SQLite não oferece restrição nativa de sobreposição de 
 - Mais classes e um nível extra de indireção: para entender um cancelamento é preciso olhar a entidade, o estado e o serviço.
 - `BEGIN IMMEDIATE` serializa as criações de reserva. Em alta concorrência, as requisições esperam umas pelas outras e podem falhar após o tempo limite de bloqueio do SQLite (5 segundos por padrão).
 - As políticas de negócio são avaliadas antes da transação de criação. Uma política que dependa de contagem (por exemplo, limite de reservas por usuário) pode ser contornada por requisições simultâneas do mesmo usuário. Isso deve ser considerado na Issue #5.
-  - **Atualização:** esta consequência foi tratada pelo [ADR-0005](0005-politicas-reserva-strategy.md). As políticas passaram a ser avaliadas dentro da transação de criação, sob o mesmo `BEGIN IMMEDIATE` (PR #28).
+  - **Atualização:** esta consequência foi tratada pelo [ADR-0005](0005-politicas-reserva-strategy.md). As políticas passaram a ser avaliadas dentro da transação de criação, sob o mesmo `BEGIN IMMEDIATE` (PR #29).
 - A transição para `concluida` é manual, pela rota `POST /reservas/{id}/conclusao`. Não há rotina automática que conclua reservas após o fim.
 
 ## Implementação e evidências
