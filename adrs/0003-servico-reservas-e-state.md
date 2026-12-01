@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposto para aceitação — implementação integrada à main nos PRs #17, #18 e #19; documentação no PR #20.
+Implementado — State e serviço de reservas integrados à `main` (PRs #17 a #20).
 
 ## Contexto
 

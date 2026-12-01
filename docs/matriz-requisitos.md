@@ -15,11 +15,11 @@ O objetivo é identificar o que já foi desenvolvido, o que ainda está pendente
 | Justificativa e alternativas descartadas | Integrante 1 | Integrado à main — ADR-0001 / PR #7 |
 | Diagrama C4 — Contexto | Integrante 5 | Integrado à main — PR #16 |
 | Diagrama C4 — Contêineres | Integrante 5 | Integrado à main — PR #16 |
-| Diagrama C4 — Componentes | Integrante 1 | Versão inicial integrada à main — PR #7 |
+| Diagrama C4 — Componentes | Integrante 1 | [Versão atualizada](../diagrams/c4-componentes.md) conforme os módulos implementados |
 | Diagrama de sequência | Integrante 3 | Integrado à main — PR #20 |
-| Descrição dos três atributos de qualidade prioritários | Grupo | Documentada em docs/atributos-qualidade.md — revisão pendente |
-| Trade-offs arquiteturais | Grupo | Parcialmente documentados |
-| Documentação de implantação | Grupo | Pendente |
+| Descrição dos três atributos de qualidade prioritários | Grupo | [Manutenibilidade, confiabilidade e eficiência de desempenho](atributos-qualidade.md) documentadas; desempenho não medido |
+| Trade-offs arquiteturais | Grupo | Justificados nos cinco ADRs e [síntese de qualidade](atributos-qualidade.md); medições operacionais pendentes |
+| Documentação de implantação | Grupo | [Guia local de instalação, execução e demonstração](implantacao.md) |
 
 ## 3. Decisões arquiteturais
 
@@ -31,7 +31,7 @@ O objetivo é identificar o que já foi desenvolvido, o que ainda está pendente
 | ADR-0004 | Observer e observabilidade | Integrante 5 | Integrado à main — PR #16 |
 | ADR-0005 | Políticas de reserva com Strategy | Integrante 4 | Documentado no PR #26 — [ADR-0005](../adrs/0005-politicas-reserva-strategy.md); implementação nos PRs #23 e #29 |
 
-Os temas e responsáveis dos ADRs pendentes poderão ser ajustados pelo grupo, mantendo o mínimo de cinco decisões justificadas.
+Os cinco ADRs estão presentes em `adrs/`, com contexto, decisão, alternativas, consequências e evidências de implementação.
 
 Cada ADR deverá apresentar contexto, decisão, alternativas, consequências positivas e negativas, status e evidências relacionadas ao código.
 
@@ -55,7 +55,7 @@ A existência de interfaces não comprova, isoladamente, a aplicação completa 
 |---|---|---|
 | State | Integrante 3 | Implementado e integrado — PRs #17 e #19; diagrama no PR #20 |
 | Strategy | Integrante 4 | Implementado nos PRs #23 e #29; [diagrama de classes](../diagrams/classes-strategy-politicas.md) no PR #26 |
-| Observer | Integrante 5 | Publicador, observadores e emissão de eventos integrados — PRs #9, #10 e #19; notificação interna ainda não registrada na API |
+| Observer | Integrante 5 | Publicador, observadores e emissão de eventos implementados — PRs #9, #10 e #19; notificações internas registradas na API e verificadas em [teste de integração](../tests/test_integracao_notificacoes.py) |
 
 Para cada padrão serão necessários:
 
@@ -80,8 +80,8 @@ Para cada padrão serão necessários:
 | Testes das políticas | Integrante 4 | Unitários no PR #23; integração, troca de estratégia, concorrência e API no PR #29 |
 | Testes de eventos | Integrantes 3 e 5 | Publicador, observadores e eventos do serviço testados — PRs #9, #10 e #19 |
 | Testes de integração | Integrante 1, com apoio do grupo | Plano no PR #14; cadastros no #13, concorrência no #18 e API de reservas no #19; políticas Strategy nos PRs #23 e #29 |
-| Evidências de Clean Code | Grupo | Documentadas em [docs/clean-code.md](clean-code.md) — revisão pendente |
-| Documentação ISO/IEC 25010:2023 | Grupo | Documento de atributos de qualidade preparado — revisão pendente |
+| Evidências de Clean Code | Grupo | Documentadas em [clean-code.md](clean-code.md) |
+| Documentação ISO/IEC 25010:2023 | Grupo | [Três características priorizadas e trade-offs](atributos-qualidade.md); sem certificação ISO |
 
 O PR #13 incorporou 18 testes automatizados aprovados no GitHub Actions, contemplando persistência, cadastros, consultas, validações e isolamento do banco de dados.
 
@@ -93,7 +93,7 @@ O PR #13 incorporou 18 testes automatizados aprovados no GitHub Actions, contemp
 | Health check detalhado | Integrante 5 | Implementado e integrado — PR #12 |
 | Logs estruturados | Integrante 5 | Implementados e integrados — PR #11 |
 | Justificativa do padrão transversal | Integrante 5 | Integrada à main — PR #16 |
-| Testes dos mecanismos de observabilidade | Integrante 5 | Implementados e integrados — PRs #9 a #12 |
+| Testes dos mecanismos de observabilidade | Integrante 5 | Implementados — PRs #9 a #12; teste adicional de [integração das notificações](../tests/test_integracao_notificacoes.py) |
 
 A existência do health check básico não significa que o conjunto completo de observabilidade esteja implementado.
 
@@ -108,9 +108,9 @@ A existência do health check básico não significa que o conjunto completo de 
 | Pull Requests | Em utilização |
 | Revisão de código antes do merge | Realizada nos PRs #8, #13 e #17 a #19, entre outros |
 | Proteção efetiva da branch main | A verificar |
-| Evidências da participação dos cinco integrantes | Em andamento |
+| Evidências da participação dos cinco integrantes | A confirmar individualmente no histórico real de commits, PRs e revisões |
 | Estratégia de merge consistente | Em utilização, com revisão antes da integração |
-| Links permanentes para evidências | Em atualização |
+| Links permanentes para evidências | Utilizados nos ADRs e documentos SOLID/Clean Code; links para novos arquivos serão permanentes após o merge |
 
 ## 9. Evidências publicadas
 
