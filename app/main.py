@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.api.dependencies import obter_database
+from app.api.reservas import router as reservas_router
 from app.api.salas import router as salas_router
 from app.api.saude import router as saude_router
 from app.api.usuarios import router as usuarios_router
@@ -33,3 +34,4 @@ def health_check() -> dict[str, str]:
 app.include_router(usuarios_router)
 app.include_router(salas_router)
 app.include_router(saude_router)
+app.include_router(reservas_router)
