@@ -1,9 +1,11 @@
 from datetime import datetime
 from typing import Protocol
 
+from app.domain.estados_reserva import StatusReserva
 from app.domain.eventos import EventoReserva
 from app.domain.modelos import (
     ContextoPoliticaReserva,
+    Reserva,
     Sala,
     SolicitacaoReserva,
     Usuario,
@@ -40,6 +42,24 @@ class RepositorioReservas(Protocol):
         self,
         solicitacao: SolicitacaoReserva,
     ) -> int | None: ...
+
+    def obter(self, reserva_id: int) -> Reserva | None: ...
+
+    def listar(
+        self,
+        usuario_id: int | None = None,
+        sala_id: int | None = None,
+        status: StatusReserva | None = None,
+    ) -> list[Reserva]: ...
+
+    def contar_ativas_por_usuario(self, usuario_id: int) -> int: ...
+
+    def atualizar_status(
+        self,
+        reserva_id: int,
+        status_atual: StatusReserva,
+        novo_status: StatusReserva,
+    ) -> bool: ...
 
 
 class PoliticaReserva(Protocol):
