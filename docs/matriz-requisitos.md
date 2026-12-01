@@ -13,11 +13,11 @@ O objetivo é identificar o que já foi desenvolvido, o que ainda está pendente
 |---|---|---|
 | Definição do estilo arquitetural | Integrante 1 | Integrado à main — PR #7 |
 | Justificativa e alternativas descartadas | Integrante 1 | Integrado à main — ADR-0001 / PR #7 |
-| Diagrama C4 — Contexto | Integrante 5 | Documentado no PR #16 — aguardando revisão |
-| Diagrama C4 — Contêineres | Integrante 5 | Documentado no PR #16 — aguardando revisão |
+| Diagrama C4 — Contexto | Integrante 5 | Integrado à main — PR #16 |
+| Diagrama C4 — Contêineres | Integrante 5 | Integrado à main — PR #16 |
 | Diagrama C4 — Componentes | Integrante 1 | Versão inicial integrada à main — PR #7 |
-| Diagrama de sequência | Integrante 3 | Documentado no PR #20, com fluxos de criação e cancelamento |
-| Descrição dos três atributos de qualidade prioritários | Grupo | Pendente |
+| Diagrama de sequência | Integrante 3 | Integrado à main — PR #20 |
+| Descrição dos três atributos de qualidade prioritários | Grupo | Documentada em docs/atributos-qualidade.md — revisão pendente |
 | Trade-offs arquiteturais | Grupo | Parcialmente documentados |
 | Documentação de implantação | Grupo | Pendente |
 
@@ -27,8 +27,8 @@ O objetivo é identificar o que já foi desenvolvido, o que ainda está pendente
 |---|---|---|---|
 | ADR-0001 | Arquitetura monolítica modular | Integrante 1 | Integrado à main — PR #7 |
 | ADR-0002 | Persistência SQLite | Integrante 2 | Integrado à main — PR #13 |
-| ADR-0003 | Serviço de reservas e State | Integrante 3 | Documentado no PR #20; implementação integrada nos PRs #17 a #19 |
-| ADR-0004 | Observer e observabilidade | Integrante 5 | Documentado no PR #16 — aguardando revisão |
+| ADR-0003 | Serviço de reservas e State | Integrante 3 | Integrado à main — PRs #17 a #20 |
+| ADR-0004 | Observer e observabilidade | Integrante 5 | Integrado à main — PR #16 |
 | ADR-0005 | Políticas de reserva | Integrante 4 | Pendente |
 
 Os temas e responsáveis dos ADRs pendentes poderão ser ajustados pelo grupo, mantendo o mínimo de cinco decisões justificadas.
@@ -81,7 +81,7 @@ Para cada padrão serão necessários:
 | Testes de eventos | Integrantes 3 e 5 | Publicador, observadores e eventos do serviço testados — PRs #9, #10 e #19 |
 | Testes de integração | Integrante 1, com apoio do grupo | Plano no PR #14; cadastros no #13, concorrência no #18 e API de reservas no #19; Strategy pendente |
 | Evidências de Clean Code | Grupo | Pendente |
-| Documentação ISO/IEC 25010:2023 | Grupo | Pendente |
+| Documentação ISO/IEC 25010:2023 | Grupo | Documento de atributos de qualidade preparado — revisão pendente |
 
 O PR #13 incorporou 18 testes automatizados aprovados no GitHub Actions, contemplando persistência, cadastros, consultas, validações e isolamento do banco de dados.
 
@@ -92,7 +92,7 @@ O PR #13 incorporou 18 testes automatizados aprovados no GitHub Actions, contemp
 | Endpoint GET /health | Integrante 1 | Integrado à main — PR #1 |
 | Health check detalhado | Integrante 5 | Implementado e integrado — PR #12 |
 | Logs estruturados | Integrante 5 | Implementados e integrados — PR #11 |
-| Justificativa do padrão transversal | Integrante 5 | Documentada no PR #16 — aguardando revisão |
+| Justificativa do padrão transversal | Integrante 5 | Integrada à main — PR #16 |
 | Testes dos mecanismos de observabilidade | Integrante 5 | Implementados e integrados — PRs #9 a #12 |
 
 A existência do health check básico não significa que o conjunto completo de observabilidade esteja implementado.
@@ -148,7 +148,7 @@ A existência do health check básico não significa que o conjunto completo de 
 - [PR #17 — Entidade Reserva e State](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/17) — integrado à main.
 - [PR #18 — Persistência e concorrência](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/18) — integrado à main.
 - [PR #19 — Serviço e API de reservas](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/19) — integrado à main.
-- [PR #20 — ADR-0003 e diagramas State](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/20) — documentação em revisão.
+- [PR #20 — ADR-0003 e diagramas State](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/20) — integrado à main.
 
 **Planejamento de testes:**
 
