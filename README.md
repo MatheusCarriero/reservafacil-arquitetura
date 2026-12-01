@@ -35,7 +35,7 @@ A decisão e suas alternativas estão documentadas no [ADR-0001](adrs/0001-estru
 
 - **State — implementado:** controla transições entre os estados `ativa`, `cancelada` e `concluida` de uma reserva. Consulte o [ADR-0003](adrs/0003-servico-reservas-e-state.md) e o [diagrama de classes](diagrams/classes-state-reserva.md).
 - **Observer — implementado:** publica eventos de criação e cancelamento de reservas para observadores registrados. O fluxo principal registra o observador de log; o observador de notificações internas existe, mas sua conexão à API ainda está pendente. Consulte o [ADR-0004](adrs/0004-observer-e-observabilidade.md).
-- **Strategy — pendente de integração:** as políticas de reserva e a documentação de SOLID estão previstas na [Issue #5](https://github.com/MatheusCarriero/reservafacil-arquitetura/issues/5). O contrato para políticas já existe, mas as políticas concretas ainda não foram integradas à aplicação.
+- **Strategy — implementado:** políticas de reserva intercambiáveis (duração máxima de 4 horas, até 3 reservas ativas por usuário e antecedência máxima de 90 dias), aplicadas pelo serviço de reservas dentro da transação de criação. Consulte o [ADR-0005](adrs/0005-politicas-reserva-strategy.md) e o [diagrama de classes](diagrams/classes-strategy-politicas.md).
 
 ## Requisitos e instalação
 
@@ -138,6 +138,6 @@ O trabalho é acompanhado por Issues e Pull Requests no GitHub. As alterações 
 
 **Atualizado em 30/11/2026.** A API, a persistência SQLite, os cadastros, o serviço de reservas, o padrão State, o publicador Observer, o logging JSON, os health checks e os diagramas arquiteturais estão integrados à `main`.
 
-**Pendências principais:** políticas concretas Strategy, evidências completas dos princípios SOLID, registro do observador de notificações internas na configuração da API e revisão acadêmica final (atributos de qualidade, evidências e documentação complementar).
+**Pendências principais:** evidências completas dos princípios SOLID, registro do observador de notificações internas na configuração da API e revisão acadêmica final (atributos de qualidade, evidências e documentação complementar).
 
 O projeto tem finalidade acadêmica e não deve ser tratado como um serviço pronto para produção.

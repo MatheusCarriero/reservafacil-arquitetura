@@ -29,7 +29,7 @@ O objetivo é identificar o que já foi desenvolvido, o que ainda está pendente
 | ADR-0002 | Persistência SQLite | Integrante 2 | Integrado à main — PR #13 |
 | ADR-0003 | Serviço de reservas e State | Integrante 3 | Integrado à main — PRs #17 a #20 |
 | ADR-0004 | Observer e observabilidade | Integrante 5 | Integrado à main — PR #16 |
-| ADR-0005 | Políticas de reserva | Integrante 4 | Pendente |
+| ADR-0005 | Políticas de reserva com Strategy | Integrante 4 | Documentado no PR #26 — [ADR-0005](../adrs/0005-politicas-reserva-strategy.md); implementação nos PRs #23 e #24 |
 
 Os temas e responsáveis dos ADRs pendentes poderão ser ajustados pelo grupo, mantendo o mínimo de cinco decisões justificadas.
 
@@ -54,7 +54,7 @@ A existência de interfaces não comprova, isoladamente, a aplicação completa 
 | Padrão | Responsável | Situação |
 |---|---|---|
 | State | Integrante 3 | Implementado e integrado — PRs #17 e #19; diagrama no PR #20 |
-| Strategy | Integrante 4 | Pendente |
+| Strategy | Integrante 4 | Implementado nos PRs #23 e #24; [diagrama de classes](../diagrams/classes-strategy-politicas.md) no PR #26 |
 | Observer | Integrante 5 | Publicador, observadores e emissão de eventos integrados — PRs #9, #10 e #19; notificação interna ainda não registrada na API |
 
 Para cada padrão serão necessários:
@@ -77,9 +77,9 @@ Para cada padrão serão necessários:
 | Testes dos repositórios SQLite | Integrante 2 | Implementados e integrados à main — PR #13 |
 | Testes dos endpoints de cadastro | Integrante 2 | Implementados e integrados à main — PR #13 |
 | Testes de reservas e conflitos | Integrante 3 | Implementados e integrados — PRs #17, #18 e #19 |
-| Testes das políticas | Integrante 4 | Pendente |
+| Testes das políticas | Integrante 4 | Unitários no PR #23; integração, troca de estratégia, concorrência e API no PR #24 |
 | Testes de eventos | Integrantes 3 e 5 | Publicador, observadores e eventos do serviço testados — PRs #9, #10 e #19 |
-| Testes de integração | Integrante 1, com apoio do grupo | Plano no PR #14; cadastros no #13, concorrência no #18 e API de reservas no #19; Strategy pendente |
+| Testes de integração | Integrante 1, com apoio do grupo | Plano no PR #14; cadastros no #13, concorrência no #18 e API de reservas no #19; políticas Strategy nos PRs #23 e #24 |
 | Evidências de Clean Code | Grupo | Pendente |
 | Documentação ISO/IEC 25010:2023 | Grupo | Documento de atributos de qualidade preparado — revisão pendente |
 
