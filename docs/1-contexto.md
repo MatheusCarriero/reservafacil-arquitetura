@@ -86,7 +86,7 @@ Recursos adicionais, como autenticação, integração com serviços externos ou
 |---|---|
 | Python | Linguagem principal de desenvolvimento |
 | FastAPI | Desenvolvimento da API HTTP |
-| SQLite | Persistência local de usuários e salas |
+| SQLite | Persistência local de usuários, salas e reservas |
 | Pytest | Testes automatizados |
 | Ruff | Análise estática e formatação |
 | Git e GitHub | Versionamento e colaboração |
@@ -125,61 +125,33 @@ As condições descritas orientam o planejamento e poderão ser revistas mediant
 
 ## 1.10. Atributos de qualidade prioritários
 
-O projeto considera especialmente relevantes:
+De acordo com a ISO/IEC 25010:2023, foram priorizadas três características de qualidade do produto:
 
-**Manutenibilidade:** facilitar a compreensão, modificação e evolução dos módulos.
+- **Manutenibilidade:** organização modular, contratos, clareza do código e facilidade de testes. A testabilidade é considerada uma subcaracterística de manutenibilidade.
+- **Confiabilidade:** consistência das reservas, controle de concorrência, validação de transições e tratamento de erros.
+- **Eficiência de desempenho:** custo operacional e comportamento de consultas e gravações sob carga. Os testes de desempenho ainda não foram executados; não há métricas de latência ou capacidade validadas.
 
-**Confiabilidade:** contribuir para a aplicação consistente das regras de reservas e reduzir a ocorrência de operações inválidas.
-
-**Testabilidade:** permitir a verificação isolada de modelos, políticas e serviços, além de testes de integração.
-
-A seleção definitiva, a relação com a ISO/IEC 25010:2023, as métricas e os trade-offs serão detalhados na documentação específica de atributos de qualidade.
-
-
-
+A justificativa, os critérios de avaliação, os trade-offs e as evidências estão registrados em [Atributos de qualidade — ISO/IEC 25010:2023](atributos-qualidade.md).
 
 ## 1.11. Situação atual do desenvolvimento
 
-**Atualização: 30/11/2026.**
+**Atualização: 30/11/2026 (horário de Brasília).**
 
-O desenvolvimento do ReservaFácil está sendo realizado de forma incremental, com divisão de responsabilidades entre os cinco integrantes.
+O ReservaFácil possui a arquitetura em camadas, a persistência SQLite, os cadastros, as rotas de reservas e os mecanismos de observabilidade integrados à `main`.
 
-### Estrutura, arquitetura e documentação integradas
+**Entregas já integradas:**
 
-- PR #1 — Estrutura inicial e configuração de qualidade: integrado à `main`.
-- PR #7 — Arquitetura em camadas, modelos e contratos do domínio: integrado à `main`.
-- PR #8 — Contexto acadêmico e matriz de requisitos: integrado à `main`.
-- PR #13 — Persistência SQLite e cadastros de usuários e salas: integrado à `main`.
-- PR #14 — Plano de testes de integração: integrado à `main`.
+- PRs #1, #7 e #8 — estrutura inicial, arquitetura e documentação acadêmica.
+- PRs #13 e #14 — persistência, cadastros e plano de testes.
+- PRs #9 a #12 — Observer, logs estruturados e health check detalhado.
+- PRs #17 a #20 — entidade Reserva, State, repositório SQLite, serviço/API e documentação.
+- PR #16 — diagramas C4 de contexto/contêineres, ADR-0004 e padrão transversal.
+- PR #21 — README com funcionalidades e orientações de execução.
 
-A aplicação possui estrutura inicial em FastAPI, modelos e contratos de domínio, persistência SQLite para usuários e salas e endpoints para cadastro e consulta dessas entidades.
+**Pendências em andamento:**
 
-O PR #13 também incorporou testes automatizados de API e persistência, totalizando 18 testes aprovados na entrega.
+- Issue #5 — políticas concretas Strategy, ADR-0005 e evidências consolidadas de SOLID.
+- Issue #6 — conectar o observador de notificações internas ao fluxo principal da API.
+- Completar a documentação acadêmica de qualidade, trade-offs, evidências e a validação final do projeto.
 
-### Entregas publicadas e aguardando integração
-
-- PR #9 — Publicador de eventos (Observer): aguardando revisão e integração.
-- PR #10 — Observadores de log e notificação: aguardando revisão e integração.
-- PR #11 — Logs estruturados: aguardando revisão e integração.
-- PR #12 — Health check detalhado: aguardando revisão e integração.
-
-Os PRs possuem dependências entre si e deverão ser integrados respeitando a sequência de desenvolvimento.
-
-### Módulos ainda em desenvolvimento
-
-- Gerenciamento de reservas e padrão State — Integrante 3.
-- Políticas de negócio e padrão Strategy — Integrante 4.
-- Integração dos mecanismos Observer com os eventos de reservas — Integrante 5, em conjunto com o desenvolvimento do módulo de reservas.
-
-### Próximas etapas
-
-As próximas atividades concentram-se em:
-
-- Revisão e integração dos PRs de Observer e observabilidade.
-- Implementação dos módulos de reservas, State e Strategy.
-- Ampliação dos testes automatizados.
-- Implementação dos testes de integração previstos no planejamento.
-- Validação dos princípios SOLID e dos padrões GoF.
-- Integração e validação geral da aplicação.
-
-As funcionalidades serão consideradas concluídas somente após implementação, testes aplicáveis, revisão e integração à branch principal.
+O projeto possui testes automatizados de reservas, persistência e eventos; não foram realizadas medições de desempenho, disponibilidade contínua ou testes de produção.
