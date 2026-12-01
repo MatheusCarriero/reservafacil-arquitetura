@@ -117,6 +117,7 @@ O workflow em `.github/workflows/ci.yml` executa as verificações automaticamen
 - [Matriz de requisitos acadêmicos](docs/matriz-requisitos.md)
 - [Plano de testes de integração](docs/plano-testes-integracao.md)
 - [Atributos de qualidade — ISO/IEC 25010:2023](docs/atributos-qualidade.md)
+- [Evidências de Clean Code](docs/clean-code.md)
 - [Padrão transversal: observabilidade](docs/7-transversal.md)
 - [ADR-0001 — Arquitetura monolítica modular](adrs/0001-estrutura-geral.md)
 - [ADR-0002 — Persistência SQLite](adrs/0002-persistencia-sqlite.md)

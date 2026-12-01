@@ -80,7 +80,7 @@ Para cada padrão serão necessários:
 | Testes das políticas | Integrante 4 | Pendente |
 | Testes de eventos | Integrantes 3 e 5 | Publicador, observadores e eventos do serviço testados — PRs #9, #10 e #19 |
 | Testes de integração | Integrante 1, com apoio do grupo | Plano no PR #14; cadastros no #13, concorrência no #18 e API de reservas no #19; Strategy pendente |
-| Evidências de Clean Code | Grupo | Pendente |
+| Evidências de Clean Code | Grupo | Documentadas em [docs/clean-code.md](clean-code.md) — revisão pendente |
 | Documentação ISO/IEC 25010:2023 | Grupo | Documento de atributos de qualidade preparado — revisão pendente |
 
 O PR #13 incorporou 18 testes automatizados aprovados no GitHub Actions, contemplando persistência, cadastros, consultas, validações e isolamento do banco de dados.
