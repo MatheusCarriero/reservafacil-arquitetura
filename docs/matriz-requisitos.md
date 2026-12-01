@@ -13,10 +13,10 @@ O objetivo é identificar o que já foi desenvolvido, o que ainda está pendente
 |---|---|---|
 | Definição do estilo arquitetural | Integrante 1 | Integrado à main — PR #7 |
 | Justificativa e alternativas descartadas | Integrante 1 | Integrado à main — ADR-0001 / PR #7 |
-| Diagrama C4 — Contexto | Integrante 5 | Pendente |
-| Diagrama C4 — Contêineres | Integrante 5 | Pendente |
+| Diagrama C4 — Contexto | Integrante 5 | Documentado no PR #16 — aguardando revisão |
+| Diagrama C4 — Contêineres | Integrante 5 | Documentado no PR #16 — aguardando revisão |
 | Diagrama C4 — Componentes | Integrante 1 | Versão inicial integrada à main — PR #7 |
-| Diagrama de sequência | Integrante 3 | Pendente |
+| Diagrama de sequência | Integrante 3 | Documentado no PR #20, com fluxos de criação e cancelamento |
 | Descrição dos três atributos de qualidade prioritários | Grupo | Pendente |
 | Trade-offs arquiteturais | Grupo | Parcialmente documentados |
 | Documentação de implantação | Grupo | Pendente |
@@ -27,8 +27,8 @@ O objetivo é identificar o que já foi desenvolvido, o que ainda está pendente
 |---|---|---|---|
 | ADR-0001 | Arquitetura monolítica modular | Integrante 1 | Integrado à main — PR #7 |
 | ADR-0002 | Persistência SQLite | Integrante 2 | Integrado à main — PR #13 |
-| ADR-0003 | Regras e organização da aplicação | Integrante 3 | Pendente |
-| ADR-0004 | Implantação e operação | Integrante 5, com apoio do grupo | Pendente |
+| ADR-0003 | Serviço de reservas e State | Integrante 3 | Documentado no PR #20; implementação integrada nos PRs #17 a #19 |
+| ADR-0004 | Observer e observabilidade | Integrante 5 | Documentado no PR #16 — aguardando revisão |
 | ADR-0005 | Políticas de reserva | Integrante 4 | Pendente |
 
 Os temas e responsáveis dos ADRs pendentes poderão ser ajustados pelo grupo, mantendo o mínimo de cinco decisões justificadas.
@@ -43,7 +43,7 @@ Cada ADR deverá apresentar contexto, decisão, alternativas, consequências pos
 | OCP — Aberto/Fechado | Inclusão de novas políticas sem modificar o serviço principal | Pendente |
 | LSP — Substituição de Liskov | Implementações intercambiáveis respeitando seus contratos | Pendente |
 | ISP — Segregação de Interfaces | Interfaces específicas para responsabilidades distintas | Contratos criados; uso pendente |
-| DIP — Inversão de Dependências | Serviços dependendo de abstrações em vez de repositórios concretos | Contratos criados; uso pendente |
+| DIP — Inversão de Dependências | Serviços dependendo de abstrações em vez de repositórios concretos | Aplicado no ServicoReservas (PR #19); documentação SOLID pendente |
 
 **Responsabilidade:** o Integrante 4 coordena as evidências SOLID, com participação dos integrantes responsáveis pelo código.
 
@@ -53,9 +53,9 @@ A existência de interfaces não comprova, isoladamente, a aplicação completa 
 
 | Padrão | Responsável | Situação |
 |---|---|---|
-| State | Integrante 3 | Pendente |
+| State | Integrante 3 | Implementado e integrado — PRs #17 e #19; diagrama no PR #20 |
 | Strategy | Integrante 4 | Pendente |
-| Observer | Integrante 5 | Publicado nos PRs #9 a #12 — aguardando revisão e integração |
+| Observer | Integrante 5 | Publicador, observadores e emissão de eventos integrados — PRs #9, #10 e #19; notificação interna ainda não registrada na API |
 
 Para cada padrão serão necessários:
 
@@ -76,10 +76,10 @@ Para cada padrão serão necessários:
 | Testes iniciais de domínio | Integrante 1 | Integrados à main — PR #7 |
 | Testes dos repositórios SQLite | Integrante 2 | Implementados e integrados à main — PR #13 |
 | Testes dos endpoints de cadastro | Integrante 2 | Implementados e integrados à main — PR #13 |
-| Testes de reservas e conflitos | Integrante 3 | Pendente |
+| Testes de reservas e conflitos | Integrante 3 | Implementados e integrados — PRs #17, #18 e #19 |
 | Testes das políticas | Integrante 4 | Pendente |
-| Testes de eventos | Integrante 5 | Aguardando revisão e integração dos PRs do Observer |
-| Testes de integração | Integrante 1, com apoio do grupo | Plano integrado à main — PR #14; implementação parcial para cadastros e persistência |
+| Testes de eventos | Integrantes 3 e 5 | Publicador, observadores e eventos do serviço testados — PRs #9, #10 e #19 |
+| Testes de integração | Integrante 1, com apoio do grupo | Plano no PR #14; cadastros no #13, concorrência no #18 e API de reservas no #19; Strategy pendente |
 | Evidências de Clean Code | Grupo | Pendente |
 | Documentação ISO/IEC 25010:2023 | Grupo | Pendente |
 
@@ -90,10 +90,10 @@ O PR #13 incorporou 18 testes automatizados aprovados no GitHub Actions, contemp
 | Requisito | Responsável | Situação |
 |---|---|---|
 | Endpoint GET /health | Integrante 1 | Integrado à main — PR #1 |
-| Health check detalhado | Integrante 5 | Publicado no PR #12 — aguardando integração |
-| Logs estruturados | Integrante 5 | Publicados no PR #11 — aguardando integração |
-| Justificativa do padrão transversal | Integrante 5 | Pendente |
-| Testes dos mecanismos de observabilidade | Integrante 5 | Aguardando revisão e integração |
+| Health check detalhado | Integrante 5 | Implementado e integrado — PR #12 |
+| Logs estruturados | Integrante 5 | Implementados e integrados — PR #11 |
+| Justificativa do padrão transversal | Integrante 5 | Documentada no PR #16 — aguardando revisão |
+| Testes dos mecanismos de observabilidade | Integrante 5 | Implementados e integrados — PRs #9 a #12 |
 
 A existência do health check básico não significa que o conjunto completo de observabilidade esteja implementado.
 
@@ -106,7 +106,7 @@ A existência do health check básico não significa que o conjunto completo de 
 | Issues distribuídas | Criadas |
 | Branches por funcionalidade | Em utilização |
 | Pull Requests | Em utilização |
-| Revisão de código antes do merge | Realizada nos PRs #8 e #13 |
+| Revisão de código antes do merge | Realizada nos PRs #8, #13 e #17 a #19, entre outros |
 | Proteção efetiva da branch main | A verificar |
 | Evidências da participação dos cinco integrantes | Em andamento |
 | Estratégia de merge consistente | Em utilização, com revisão antes da integração |
@@ -138,10 +138,17 @@ A existência do health check básico não significa que o conjunto completo de 
 
 **Observer e observabilidade:**
 
-- [PR #9 — Publicador de eventos](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/9) — aguardando integração.
-- [PR #10 — Observadores de log e notificação](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/10) — aguardando integração.
-- [PR #11 — Logs estruturados](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/11) — aguardando integração.
-- [PR #12 — Health check detalhado](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/12) — aguardando integração.
+- [PR #9 — Publicador de eventos](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/9) — integrado à main.
+- [PR #10 — Observadores de log e notificação](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/10) — integrado à main.
+- [PR #11 — Logs estruturados](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/11) — integrado à main.
+- [PR #12 — Health check detalhado](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/12) — integrado à main.
+
+**Reservas, padrão State e integração com Observer:**
+
+- [PR #17 — Entidade Reserva e State](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/17) — integrado à main.
+- [PR #18 — Persistência e concorrência](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/18) — integrado à main.
+- [PR #19 — Serviço e API de reservas](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/19) — integrado à main.
+- [PR #20 — ADR-0003 e diagramas State](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/20) — documentação em revisão.
 
 **Planejamento de testes:**
 
