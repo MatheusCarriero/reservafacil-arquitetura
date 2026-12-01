@@ -152,9 +152,9 @@ Link permanente: [app/domain/contratos.py, linhas 69-84](https://github.com/Math
 
 - Uma política implementa apenas `validar`, e um observador apenas `notificar`. Nenhuma classe precisa implementar métodos que não usa.
 - Quem publica eventos depende só de `PublicadorEventosReserva`, e não precisa saber quais observadores existem nem como eles notificam.
+- Os testes criam observadores e políticas falsos com um único método (`ObservadorGravador`, `PoliticaQueRejeita`).
 
 **Limite da evidência:** os repositórios são divididos por agregado (`RepositorioUsuarios`, `RepositorioSalas` e `RepositorioReservas`), mas cada um é mais largo do que o uso que o `ServicoReservas` faz dele. O serviço usa apenas `obter` dos repositórios de usuários e de salas, que também oferecem `criar` e `listar`. Por isso, a evidência de ISP está nos contratos de políticas e de eventos, e não nos repositórios (ver seção 4.7).
-- Os testes criam observadores e políticas falsos com um único método (`ObservadorGravador`, `PoliticaQueRejeita`).
 
 ## 4.5 DIP — Princípio da Inversão de Dependências
 
@@ -218,7 +218,7 @@ Links permanentes: [servico_reservas.py, linhas 172-185](https://github.com/Math
 - O **SRP** ficou mais claro: o repositório cuida da atomicidade, e o serviço cuida de quais regras aplicar.
 - O **OCP** foi mantido: as políticas continuam plugáveis.
 
-**Efeito medido:** o teste `test_limite_e_respeitado_com_pedidos_simultaneos` dispara 8 pedidos simultâneos com limite 1. Com a versão antiga, as políticas ficavam fora da trava; com um pequeno atraso para tornar a corrida reproduzível, o teste falhou em 10 de 10 execuções. Com a versão nova, passou em 10 de 10.
+**Efeito medido:** o teste `test_limite_e_respeitado_com_pedidos_simultaneos` dispara 8 pedidos simultâneos com limite 1. Para comprovar o risco, o código novo foi alterado de propósito: as políticas foram movidas para antes da trava, com um atraso de 50 ms para tornar a corrida reproduzível. Nessa versão alterada, o teste falhou em 10 de 10 execuções. Com o código entregue, passou em 10 de 10.
 
 ## 4.7 Limitações
 
