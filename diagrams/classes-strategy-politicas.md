@@ -54,7 +54,7 @@ classDiagram
     }
 
     class obter_politicas_reserva {
-        <<composição>>
+        <<funcao de composicao>>
     }
 
     PoliticaReserva <|.. PoliticaDuracaoMaxima
@@ -93,13 +93,15 @@ sequenceDiagram
     Repo->>Servico: validar_contexto(contexto)
     loop para cada política configurada
         Servico->>P: validar(solicitacao, contexto)
-        alt política recusa
-            P-->>Repo: ReservaRejeitadaPorPoliticaError
-            Repo->>BD: ROLLBACK
-        end
     end
-    Repo->>BD: verificar conflito e INSERT
-    Repo->>BD: COMMIT
+    alt alguma política recusa
+        P-->>Repo: ReservaRejeitadaPorPoliticaError
+        Repo->>BD: ROLLBACK
+        Repo-->>Servico: exceção (API responde 422)
+    else todas aceitam
+        Repo->>BD: verificar conflito e INSERT
+        Repo->>BD: COMMIT
+    end
 ```
 
 ## Benefícios e custos

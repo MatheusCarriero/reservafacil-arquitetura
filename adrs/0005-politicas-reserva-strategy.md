@@ -2,7 +2,7 @@
 
 **Status:** Proposto para aceitação — implementação nos PRs #23 e #24.
 
-**Data:** 01/12/2026
+**Data:** 30/11/2026
 
 **Responsável:** Luiz Felipe (Integrante 4)
 
@@ -92,6 +92,10 @@ Descartada porque não há necessidade de uma política decidir se a próxima ro
 - O contrato do repositório ficou um pouco mais complexo, com o parâmetro `validar_contexto`.
 - O limite conta reservas no estado `ativa`. Uma reserva que já terminou, mas não foi concluída pela rota de conclusão, continua contando até ser concluída (ver ADR-0003).
 - Os valores padrão estão no código. Mudá-los exige um novo deploy, porque ainda não há configuração por variável de ambiente.
+- `PoliticaAntecedenciaMaxima` recebe o relógio na composição (`relogio_utc`), separado do relógio do `ServicoReservas`. Em produção os dois são o mesmo relógio real; nos testes, cada um recebe o seu relógio fixo.
+- `contar_ativas_por_usuario` continua no contrato do repositório, para consultas e testes, mas o serviço passou a usar a contagem feita dentro da transação.
+
+**Atualização do ADR-0003:** a consequência negativa "políticas avaliadas antes da transação" registrada no [ADR-0003](0003-servico-reservas-e-state.md) foi resolvida por esta decisão.
 
 ## Implementação e evidências
 

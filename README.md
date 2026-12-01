@@ -122,11 +122,13 @@ O workflow em `.github/workflows/ci.yml` executa as verificações automaticamen
 - [ADR-0002 — Persistência SQLite](adrs/0002-persistencia-sqlite.md)
 - [ADR-0003 — Serviço de reservas e State](adrs/0003-servico-reservas-e-state.md)
 - [ADR-0004 — Observer e observabilidade](adrs/0004-observer-e-observabilidade.md)
+- [ADR-0005 — Políticas de reserva com Strategy](adrs/0005-politicas-reserva-strategy.md)
 - [C4 — Contexto](diagrams/c4-contexto.md)
 - [C4 — Contêineres](diagrams/c4-conteineres.md)
 - [C4 — Componentes](diagrams/c4-componentes.md)
 - [Diagrama de sequência das reservas](diagrams/sequencia-reservas.md)
 - [Diagrama de classes State](diagrams/classes-state-reserva.md)
+- [Diagrama de classes Strategy](diagrams/classes-strategy-politicas.md)
 
 ## Organização e colaboração
 
@@ -138,6 +140,6 @@ O trabalho é acompanhado por Issues e Pull Requests no GitHub. As alterações 
 
 **Atualizado em 30/11/2026.** A API, a persistência SQLite, os cadastros, o serviço de reservas, o padrão State, o publicador Observer, o logging JSON, os health checks e os diagramas arquiteturais estão integrados à `main`.
 
-**Pendências principais:** evidências completas dos princípios SOLID, registro do observador de notificações internas na configuração da API e revisão acadêmica final (atributos de qualidade, evidências e documentação complementar).
+**Pendências principais:** registro do observador de notificações internas na configuração da API e revisão acadêmica final (atributos de qualidade, evidências e documentação complementar).
 
 O projeto tem finalidade acadêmica e não deve ser tratado como um serviço pronto para produção.
