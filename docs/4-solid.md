@@ -2,7 +2,7 @@
 
 Este documento mostra onde cada princípio SOLID aparece no código do ReservaFácil e qual problema ele resolveu ou evitou. A teoria não é repetida: cada seção traz o trecho real, o link permanente com o hash do commit e o efeito no projeto.
 
-Os links que apontam para os commits `2114eaa` e `6f0cbcb` correspondem às políticas Strategy dos PRs #23 e #28. Os demais apontam para a `main` no commit `9236cbe`.
+Os links que apontam para os commits `2114eaa` e `6f0cbcb` correspondem às políticas Strategy dos PRs #23 e #29. Os demais apontam para a `main` no commit `9236cbe`.
 
 ## 4.1 SRP — Princípio da Responsabilidade Única
 
@@ -54,7 +54,7 @@ Link permanente: [app/domain/politicas_reserva.py, linhas 27-44](https://github.
 
 **Onde:** o `ServicoReservas` está fechado para modificação e aberto para extensão por novas políticas. Ele aplica qualquer `PoliticaReserva` recebida, sem conhecer as classes concretas.
 
-Arquivo: `app/application/servico_reservas.py` (PR #28)
+Arquivo: `app/application/servico_reservas.py` (PR #29)
 
 ```python
     def _validador_de_politicas(
@@ -187,7 +187,7 @@ Link permanente: [app/api/dependencies.py, linhas 72-79](https://github.com/Math
 
 ## 4.6 Refatoração realizada: políticas dentro da transação
 
-Durante a Issue #5, o código de aplicação das políticas foi refatorado (PR #28).
+Durante a Issue #5, o código de aplicação das políticas foi refatorado (PR #29).
 
 **Antes** (commit `9236cbe`): o serviço contava as reservas ativas em uma consulta separada e aplicava as políticas antes de chamar o repositório.
 
