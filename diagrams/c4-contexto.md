@@ -1,0 +1,54 @@
+# C4 — Contexto do ReservaFácil
+
+## Visão de contexto
+
+Este diagrama mostra o ReservaFácil e as pessoas que interagem com ele. O sistema não possui frontend neste momento, então a interação acontece por requisições HTTP à API (documentação automática em `/docs`).
+
+```
+C4Context
+    title ReservaFacil - Contexto do Sistema
+
+    Person(usuario, "Usuario da API", "Cadastra usuarios e salas e, futuramente, realiza reservas por requisicoes HTTP")
+    Person(operador, "Operador", "Acompanha a saude da aplicacao e le os logs")
+
+    System(reservafacil, "ReservaFacil", "Sistema de gerenciamento de reservas de salas")
+
+    Rel(usuario, reservafacil, "Usa", "HTTP / JSON")
+    Rel(operador, reservafacil, "Consulta a saude", "GET /health e GET /health/detalhes")
+    Rel(reservafacil, operador, "Emite logs estruturados", "JSON no stderr")
+```
+
+## Estado atual
+
+- A aplicação FastAPI e o `GET /health` existem desde o PR #1.
+- As rotas de cadastro de usuários e de salas já existem (Integrante 2). As rotas de reservas ainda serão implementadas.
+- Os logs estruturados em JSON são ativados na inicialização da aplicação (PR #11), e `GET /health/detalhes` está registrado na aplicação (PR #12).
+
+## Evidências
+
+Rota de cadastro de usuários — arquivo `app/api/usuarios.py`
+
+Link permanente: {{LINK:E10}}
+
+Rota de cadastro de salas — arquivo `app/api/salas.py`
+
+Link permanente: {{LINK:E11}}
+
+Logs em JSON ativados na inicialização — arquivo `app/main.py`
+
+```python
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    configurar_logging()
+    obter_database().inicializar()
+    yield
+```
+
+Link permanente: {{LINK:E8}}
+
+Rota de health detalhado registrada — arquivo `app/main.py`
+
+```python
+app.include_router(saude_router)
+```
+
+Link permanente: {{LINK:E9}}
