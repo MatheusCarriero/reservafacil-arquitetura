@@ -6,10 +6,12 @@ from fastapi import FastAPI
 from app.api.dependencies import obter_database
 from app.api.salas import router as salas_router
 from app.api.usuarios import router as usuarios_router
+from app.infrastructure.logging_config import configurar_logging
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    configurar_logging()
     obter_database().inicializar()
     yield
 
