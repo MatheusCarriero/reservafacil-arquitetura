@@ -28,11 +28,11 @@ C4Context
 
 Rota de cadastro de usuários — arquivo `app/api/usuarios.py`
 
-Link permanente: {{LINK:E10}}
+Link permanente: [app/api/usuarios.py, linhas 11-11](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/api/usuarios.py#L11)
 
 Rota de cadastro de salas — arquivo `app/api/salas.py`
 
-Link permanente: {{LINK:E11}}
+Link permanente: [app/api/salas.py, linhas 10-10](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/api/salas.py#L10)
 
 Logs em JSON ativados na inicialização — arquivo `app/main.py`
 
@@ -43,7 +43,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
 ```
 
-Link permanente: {{LINK:E8}}
+Link permanente: [app/main.py, linhas 14-17](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/main.py#L14-L17)
 
 Rota de health detalhado registrada — arquivo `app/main.py`
 
@@ -51,4 +51,4 @@ Rota de health detalhado registrada — arquivo `app/main.py`
 app.include_router(saude_router)
 ```
 
-Link permanente: {{LINK:E9}}
+Link permanente: [app/main.py, linhas 35-35](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/main.py#L35)

@@ -34,7 +34,7 @@ C4Container
 
 Persistência SQLite — arquivo `app/infrastructure/database.py`
 
-Link permanente: {{LINK:E12}}
+Link permanente: [app/infrastructure/database.py, linhas 1-1](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/infrastructure/database.py#L1)
 
 Publicação de eventos em memória — arquivo `app/infrastructure/publicador_eventos.py`
 
@@ -42,11 +42,11 @@ Publicação de eventos em memória — arquivo `app/infrastructure/publicador_e
 self._observadores: list[ObservadorReserva] = []
 ```
 
-Link permanente: {{LINK:E2}}
+Link permanente: [app/infrastructure/publicador_eventos.py, linhas 11-11](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/infrastructure/publicador_eventos.py#L11)
 
 Saída dos logs em `StreamHandler` com `FormatadorJson` — arquivo `app/infrastructure/logging_config.py`
 
-Link permanente: {{LINK:E13}}
+Link permanente: [app/infrastructure/logging_config.py, linhas 29-30](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/infrastructure/logging_config.py#L29-L30)
 
 Logs ativados na inicialização — arquivo `app/main.py`
 
@@ -57,4 +57,4 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
 ```
 
-Link permanente: {{LINK:E8}}
+Link permanente: [app/main.py, linhas 14-17](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/main.py#L14-L17)

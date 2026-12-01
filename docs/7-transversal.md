@@ -27,7 +27,7 @@ Arquivo: `app/infrastructure/logging_config.py` (PR #11)
         return json.dumps(dados, ensure_ascii=False, default=str)
 ```
 
-Link permanente: {{LINK:E5}}
+Link permanente: [app/infrastructure/logging_config.py, linhas 16-21](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/infrastructure/logging_config.py#L16-L21)
 
 `configurar_logging()` não adiciona um segundo handler se já existir um com `FormatadorJson`, de modo que chamá-la mais de uma vez não duplica as linhas de log.
 
@@ -38,7 +38,7 @@ Arquivo: `app/infrastructure/logging_config.py` (PR #11)
         return
 ```
 
-Link permanente: {{LINK:E14}}
+Link permanente: [app/infrastructure/logging_config.py, linhas 27-28](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/infrastructure/logging_config.py#L27-L28)
 
 ### Ativação na aplicação
 
@@ -53,7 +53,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
 ```
 
-Link permanente: {{LINK:E8}}
+Link permanente: [app/main.py, linhas 14-17](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/main.py#L14-L17)
 
 Dois testes verificam isso em `tests/test_logging_aplicacao.py`: um confirma que subir a aplicação instala o handler JSON, e o outro confirma que um evento publicado pelo `ObservadorLogReserva` sai como linha JSON enquanto a aplicação está no ar.
 
@@ -65,7 +65,7 @@ Arquivo: `tests/test_logging_aplicacao.py` (PR #11)
         assert logging.getLogger().level == logging.INFO
 ```
 
-Link permanente: {{LINK:E15}}
+Link permanente: [tests/test_logging_aplicacao.py, linhas 43-45](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/tests/test_logging_aplicacao.py#L43-L45)
 
 ## 7.3 Observadores de eventos
 
@@ -88,7 +88,7 @@ Arquivo: `app/infrastructure/observador_log.py` (PR #10)
         )
 ```
 
-Link permanente: {{LINK:E3}}
+Link permanente: [app/infrastructure/observador_log.py, linhas 8-19](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/infrastructure/observador_log.py#L8-L19)
 
 Um teste confirma essa integração: o `ObservadorLogReserva` gera uma linha JSON com os campos do evento quando o `FormatadorJson` está ligado ao logger.
 
@@ -100,7 +100,7 @@ Arquivo: `tests/test_logging_config.py` (PR #11)
     assert dados["ocorrido_em"] == "2026-11-23T10:00:00+00:00"
 ```
 
-Link permanente: {{LINK:E16}}
+Link permanente: [tests/test_logging_config.py, linhas 82-84](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/tests/test_logging_config.py#L82-L84)
 
 ## 7.4 Health check detalhado
 
@@ -118,7 +118,7 @@ def health_detalhes() -> dict[str, str | int]:
     }
 ```
 
-Link permanente: {{LINK:E6}}
+Link permanente: [app/api/saude.py, linhas 11-17](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/api/saude.py#L11-L17)
 
 A rota está registrada na aplicação principal.
 
@@ -128,7 +128,7 @@ Arquivo: `app/main.py` (PR #12)
 app.include_router(saude_router)
 ```
 
-Link permanente: {{LINK:E9}}
+Link permanente: [app/main.py, linhas 35-35](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/main.py#L35)
 
 O `GET /health` original continua com a resposta exata esperada pelo teste existente.
 
@@ -138,16 +138,16 @@ Arquivo: `tests/test_health.py` (PR #1)
     assert response.json() == {"status": "ok"}
 ```
 
-Link permanente: {{LINK:E17}}
+Link permanente: [tests/test_health.py, linhas 12-12](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/tests/test_health.py#L12)
 
 ## 7.5 Medidas observáveis
 
 | Medida | Como observar | Evidência |
 |---|---|---|
 | Campos de cada evento no log | `tipo_evento`, `reserva_id`, `usuario_id`, `sala_id` e `ocorrido_em` como chaves do JSON | Seção 7.3 |
-| Falha de observador registrada | Registro de nível `ERROR` com `exc_info` | Teste `test_falha_de_um_observador_nao_impede_os_demais`: {{LINK:E7}} |
+| Falha de observador registrada | Registro de nível `ERROR` com `exc_info` | Teste `test_falha_de_um_observador_nao_impede_os_demais`: [tests/test_publicador_eventos.py, linhas 88-92](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/tests/test_publicador_eventos.py#L88-L92) |
 | Tempo de atividade | Campo `uptime_segundos` de `GET /health/detalhes` | Seção 7.4 |
-| Horário em UTC | Campo `horario_utc` com deslocamento zero | Teste `test_health_detalhes_informa_horario_em_utc`: {{LINK:E18}} |
+| Horário em UTC | Campo `horario_utc` com deslocamento zero | Teste `test_health_detalhes_informa_horario_em_utc`: [tests/test_saude.py, linhas 21-27](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/tests/test_saude.py#L21-L27) |
 
 ## 7.6 Estado atual e limitações
 

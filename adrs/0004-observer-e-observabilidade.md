@@ -85,7 +85,7 @@ def publicar(self, evento: EventoReserva) -> None:
             )
 ```
 
-Link permanente: {{LINK:E1}}
+Link permanente: [app/infrastructure/publicador_eventos.py, linhas 16-27](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/infrastructure/publicador_eventos.py#L16-L27)
 
 Este trecho sustenta: entrega síncrona a todos os observadores, isolamento de falha, registro com traceback e ausência de nova tentativa.
 
@@ -97,7 +97,7 @@ Arquivo: `app/infrastructure/publicador_eventos.py` (PR #9)
 self._observadores: list[ObservadorReserva] = []
 ```
 
-Link permanente: {{LINK:E2}}
+Link permanente: [app/infrastructure/publicador_eventos.py, linhas 11-11](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/infrastructure/publicador_eventos.py#L11)
 
 Este trecho sustenta: os observadores e a entrega vivem só em memória.
 
@@ -120,7 +120,7 @@ class ObservadorLogReserva:
         )
 ```
 
-Link permanente: {{LINK:E3}}
+Link permanente: [app/infrastructure/observador_log.py, linhas 8-19](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/infrastructure/observador_log.py#L8-L19)
 
 Este trecho sustenta: o observador de log registra o evento com os dados em campos separados.
 
@@ -138,7 +138,7 @@ class ObservadorNotificacaoInterna:
         return tuple(self._notificacoes)
 ```
 
-Link permanente: {{LINK:E4}}
+Link permanente: [app/infrastructure/observador_notificacao.py, linhas 13-19](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/infrastructure/observador_notificacao.py#L13-L19)
 
 Este trecho sustenta: a notificação interna guarda mensagens e as expõe somente para leitura.
 
@@ -155,7 +155,7 @@ Arquivo: `app/infrastructure/logging_config.py` (PR #11)
         return json.dumps(dados, ensure_ascii=False, default=str)
 ```
 
-Link permanente: {{LINK:E5}}
+Link permanente: [app/infrastructure/logging_config.py, linhas 16-21](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/infrastructure/logging_config.py#L16-L21)
 
 Este trecho sustenta: campos extras e traceback entram no JSON, sem biblioteca externa.
 
@@ -173,7 +173,7 @@ def health_detalhes() -> dict[str, str | int]:
     }
 ```
 
-Link permanente: {{LINK:E6}}
+Link permanente: [app/api/saude.py, linhas 11-17](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/api/saude.py#L11-L17)
 
 Este trecho sustenta: a rota nova devolve status, horário em UTC e tempo de atividade. O `GET /health` original continua em `app/main.py` e devolve `{"status": "ok"}`, exigido por `tests/test_health.py`.
 
@@ -189,7 +189,7 @@ Arquivo: `tests/test_publicador_eventos.py` (PR #9)
     assert registro.levelno == logging.ERROR
 ```
 
-Link permanente: {{LINK:E7}}
+Link permanente: [tests/test_publicador_eventos.py, linhas 88-92](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/tests/test_publicador_eventos.py#L88-L92)
 
 Este trecho sustenta: o observador anterior e o posterior à falha recebem o evento, e a falha gera um único registro de nível ERROR.
 
@@ -204,7 +204,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
 ```
 
-Link permanente: {{LINK:E8}}
+Link permanente: [app/main.py, linhas 14-17](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/main.py#L14-L17)
 
 Este trecho sustenta: `configurar_logging()` roda ao subir a aplicação, antes da inicialização do banco.
 
@@ -216,6 +216,6 @@ Arquivo: `app/main.py` (PR #12)
 app.include_router(saude_router)
 ```
 
-Link permanente: {{LINK:E9}}
+Link permanente: [app/main.py, linhas 35-35](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/main.py#L35)
 
 Este trecho sustenta: `GET /health/detalhes` faz parte da aplicação principal.
