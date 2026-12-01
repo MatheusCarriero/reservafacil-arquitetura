@@ -1,6 +1,6 @@
 # Sequência — criar e cancelar reserva
 
-Fluxos centrais da Issue #4. As decisões estão descritas no [ADR-0003](../adrs/0003-servico-reservas-e-state.md).
+Fluxos centrais da Issue #4. As decisões estão descritas no [ADR-0003](../adrs/0003-servico-reservas-e-state.md). A avaliação das políticas dentro da transação foi definida no [ADR-0005](../adrs/0005-politicas-reserva-strategy.md) (Issue #5).
 
 ## Criar reserva
 
@@ -33,13 +33,16 @@ sequenceDiagram
         Servico-->>API: SalaInativaError
         API-->>Cliente: 409
     end
-    Servico->>Politicas: validar(solicitacao, contexto)
+    Servico->>Reservas: criar_se_disponivel(solicitacao, validar_contexto)
+    Reservas->>BD: BEGIN IMMEDIATE
+    Reservas->>BD: COUNT reservas ativas do usuário
+    Reservas->>Politicas: validar(solicitacao, contexto) via validar_contexto
     alt política rejeita
+        Reservas->>BD: ROLLBACK
+        Reservas-->>Servico: ReservaRejeitadaPorPoliticaError
         Servico-->>API: ReservaRejeitadaPorPoliticaError
         API-->>Cliente: 422
     end
-    Servico->>Reservas: criar_se_disponivel(solicitacao)
-    Reservas->>BD: BEGIN IMMEDIATE
     Reservas->>BD: SELECT conflito (status <> 'cancelada')
     alt horário ocupado
         Reservas-->>Servico: None
