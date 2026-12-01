@@ -7,7 +7,7 @@ Observabilidade é a capacidade de entender o que a aplicação está fazendo a 
 No ReservaFácil ela é composta por três partes:
 
 1. **Logs estruturados em JSON**, para que cada registro possa ser filtrado por campo.
-2. **Observadores de eventos**, que transformam os eventos de reserva em registros de log e em notificações internas.
+2. **Observadores de eventos**, com registro de eventos em log; há também um observador de notificações internas implementado, ainda não registrado na configuração da API.
 3. **Health check detalhado**, que informa se a aplicação está no ar e há quanto tempo.
 
 A decisão e as alternativas estão no [ADR-0004](../adrs/0004-observer-e-observabilidade.md).
@@ -69,7 +69,9 @@ Link permanente: [tests/test_logging_aplicacao.py, linhas 43-45](https://github.
 
 ## 7.3 Observadores de eventos
 
-Os eventos `reserva.criada` e `reserva.cancelada` são entregues pelo publicador a todos os observadores registrados.
+Os eventos `reserva.criada` e `reserva.cancelada` são publicados pelo serviço de reservas (PR #19) após a gravação e entregues a todos os observadores registrados. A API registra atualmente o observador de log; o observador de notificações internas existe, mas não está registrado no fluxo principal.
+
+Evidências: [publicação no serviço](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/7e9741316ad2a6880cea710bf59558794cc99a02/app/application/servico_reservas.py#L59-L84) e [registro do observador de log na API](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/7e9741316ad2a6880cea710bf59558794cc99a02/app/api/dependencies.py#L43-L55).
 
 O `ObservadorLogReserva` registra o evento com os dados em campos separados. Com o `FormatadorJson` ativo, cada campo vira uma chave do JSON.
 
@@ -151,6 +153,6 @@ Link permanente: [tests/test_health.py, linhas 12-12](https://github.com/Matheus
 
 ## 7.6 Estado atual e limitações
 
-- **O serviço de reservas ainda não publica eventos.** Os observadores foram testados com eventos criados nos testes. A publicação real depende do serviço de reservas (Integrante 3), que até a data deste documento não faz parte do `main`.
+- **Publicação real já integrada.** O serviço de reservas publica eventos de criação e cancelamento na `main` (PR #19). A API registra o observador de log, mas ainda não registra `ObservadorNotificacaoInterna`.
 - **O health check não verifica o banco de dados.** A persistência SQLite já existe (Integrante 2), mas `GET /health/detalhes` ainda não a consulta.
 - **Eventos em memória.** Se o processo cair, eventos e registro de observadores se perdem. Essa limitação e o trade-off estão descritos no ADR-0004.

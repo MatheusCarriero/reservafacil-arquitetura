@@ -1,6 +1,6 @@
 # ADR-0004 — Observer e observabilidade
 
-**Status:** Proposto (passa para Aceito quando todos os PRs de implementação forem integrados)
+**Status:** Proposto para aceitação — PRs #9 a #12 e #19 integrados; integração do observador de notificações internas na API ainda pendente.
 
 **Data:** 30/11/2026
 
@@ -12,8 +12,8 @@
 
 - [#9](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/9) — publicador de eventos em memória (integrado ao `main`)
 - [#10](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/10) — observadores de log e de notificação interna (integrado ao `main`)
-- [#11](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/11) — logs estruturados em JSON e ativação na inicialização da aplicação (em revisão)
-- [#12](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/12) — rota de health check detalhado e registro na aplicação (em revisão)
+- [#11](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/11) — logs estruturados em JSON e ativação na inicialização da aplicação (integrado à `main`)
+- [#12](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/12) — rota de health check detalhado e registro na aplicação (integrado à `main`)
 
 ## Contexto
 
@@ -25,7 +25,7 @@ Os contratos já existiam em `app/domain/contratos.py` (PR #7): `ObservadorReser
 
 1. **Publicador síncrono em memória.** `PublicadorEventosEmMemoria` guarda a lista de observadores e entrega cada evento a todos, em ordem de registro.
 2. **Falha isolada por observador.** Se um observador lançar exceção, o erro é registrado com `logger.exception()` e os demais observadores continuam recebendo o evento.
-3. **Dois observadores independentes.** `ObservadorLogReserva` grava o evento em log com os dados em campos separados (`extra`). `ObservadorNotificacaoInterna` monta uma mensagem por tipo de evento e a guarda para consulta.
+3. **Dois observadores independentes.** `ObservadorLogReserva` grava o evento em log com os dados em campos separados (`extra`). `ObservadorNotificacaoInterna` monta uma mensagem por tipo de evento e a guarda para consulta. Ambos estão implementados, mas a configuração atual da API registra apenas `ObservadorLogReserva`.
 4. **Logs estruturados em JSON com a biblioteca padrão.** `FormatadorJson` e `configurar_logging()` fazem cada registro sair como uma linha JSON, incluindo campos extras e traceback. A configuração é ativada no `lifespan` de `app/main.py`, antes da inicialização do banco.
 5. **Health check detalhado em rota separada.** `GET /health/detalhes` informa status, horário em UTC e tempo de atividade. O `GET /health` original não foi alterado, porque o teste existente exige a resposta exata `{"status": "ok"}`.
 
@@ -58,13 +58,13 @@ Os contratos já existiam em `app/domain/contratos.py` (PR #7): `ObservadorReser
 
 ## Pendências
 
-- O serviço de reservas (Integrante 3) deve receber um `PublicadorEventosReserva` e publicar `reserva.criada` e `reserva.cancelada`. Até a data deste ADR, essa publicação não faz parte do `main`.
+- O serviço de reservas já publica `reserva.criada` e `reserva.cancelada` após a persistência (PR #19). Ainda é necessário registrar `ObservadorNotificacaoInterna` no publicador configurado na API, caso as notificações internas façam parte do fluxo principal.
 - Verificação do banco no health check. A persistência SQLite já existe (Integrante 2), mas `GET /health/detalhes` ainda não a consulta.
 - Vincular os atributos de qualidade escolhidos pelo grupo (ISO/IEC 25010:2023) a esta decisão, quando forem definidos.
 
 ## Evidências
 
-> Cada trecho abaixo vem do código do repositório. Os links permanentes (hash de commit e linhas) são preenchidos pelo script de geração de links após o push.
+> Os trechos abaixo provêm do repositório. Os links permanentes usam hashes de commits para preservar as evidências após novos merges.
 
 ### E1 — Publicador síncrono em memória, com falha isolada
 
@@ -219,3 +219,11 @@ app.include_router(saude_router)
 Link permanente: [app/main.py, linhas 35-35](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/363820cbcfd505255cb8ca1fa9447065a025990f/app/main.py#L35)
 
 Este trecho sustenta: `GET /health/detalhes` faz parte da aplicação principal.
+
+### E10 — Eventos publicados pelo serviço de reservas
+
+O serviço de reservas publica `reserva.criada` após inserir uma reserva e `reserva.cancelada` após atualizar seu estado.
+
+- [Criação e publicação de evento, PR #19](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/7e9741316ad2a6880cea710bf59558794cc99a02/app/application/servico_reservas.py#L59-L84).
+- [Cancelamento e publicação de evento, PR #19](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/7e9741316ad2a6880cea710bf59558794cc99a02/app/application/servico_reservas.py#L115-L122).
+- [Configuração atual do publicador na API](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/7e9741316ad2a6880cea710bf59558794cc99a02/app/api/dependencies.py#L43-L55): somente o observador de log é registrado.

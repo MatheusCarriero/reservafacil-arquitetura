@@ -4,16 +4,16 @@
 
 O ReservaFácil é um **monolito modular em camadas**, portanto a aplicação é um único contêiner de execução (a API) mais o arquivo do banco SQLite.
 
-```
+```mermaid
 C4Container
     title ReservaFacil - Conteineres
 
-    Person(usuario, "Usuario da API", "Cadastra usuarios e salas e, futuramente, realiza reservas")
+    Person(usuario, "Usuario da API", "Cadastra usuarios e salas e realiza reservas")
     Person(operador, "Operador", "Acompanha a saude da aplicacao e le os logs")
 
     System_Boundary(sistema, "ReservaFacil") {
         Container(api, "API ReservaFacil", "Python / FastAPI", "Monolito modular em camadas: api, application, domain e infrastructure")
-        ContainerDb(banco, "Banco de dados", "SQLite", "Persistencia de usuarios e salas (reservas previstas)")
+        ContainerDb(banco, "Banco de dados", "SQLite", "Persistencia de usuarios, salas e reservas")
     }
 
     Rel(usuario, api, "Usa", "HTTP / JSON")
@@ -25,8 +25,8 @@ C4Container
 ## Estado atual
 
 - A API (`app/main.py`) e o `GET /health` existem desde o PR #1.
-- A persistência SQLite e os cadastros de usuários e salas já existem (Integrante 2). As reservas ainda não são persistidas.
-- Os eventos de reserva são publicados e consumidos **dentro** do mesmo contêiner, em memória (PRs #9 e #10). Não há fila, serviço externo nem outro processo envolvido.
+- A persistência SQLite já contempla usuários, salas e reservas. O serviço e as rotas de reservas foram integrados no PR #19, usando o repositório de reservas do PR #18.
+- O serviço publica eventos de criação e cancelamento (PR #19), consumidos **dentro** do mesmo contêiner por observadores em memória (PRs #9 e #10). A API registra o observador de log; o de notificações internas ainda não é registrado. Não há fila nem serviço externo.
 - Os logs saem pelo `StreamHandler` do módulo `logging`, que por padrão escreve em `stderr`, e são ativados na inicialização da aplicação.
 - O health check detalhado ainda não verifica o banco de dados.
 
