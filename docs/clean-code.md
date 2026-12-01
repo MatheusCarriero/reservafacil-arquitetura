@@ -36,7 +36,7 @@ self._aplicar_politicas(solicitacao)
 
 **Evidência:** [serviço de reservas, linhas 59–80](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/9236cbef2b2aef87a2f321ce2eb1b9ee45e517bb/app/application/servico_reservas.py#L59-L80).
 
-**Atualização (Issue #5):** no PR #24, `_aplicar_politicas` foi substituído por `_validador_de_politicas`, e as políticas passaram a rodar dentro da transação de criação. O trecho acima continua válido como registro do commit `9236cbe`; a refatoração está descrita em [Princípios SOLID, seção 4.6](4-solid.md).
+**Atualização (Issue #5):** no PR #28, `_aplicar_politicas` foi substituído por `_validador_de_politicas`, e as políticas passaram a rodar dentro da transação de criação. O trecho acima continua válido como registro do commit `9236cbe`; a refatoração está descrita em [Princípios SOLID, seção 4.6](4-solid.md).
 
 **Por que é útil:** facilita localizar regras quando surge um problema, sem transformar a rota HTTP em uma sequência de validações específicas de negócio.
 
@@ -81,7 +81,7 @@ O código permite injetar um relógio de teste e outras dependências no serviç
 
 **Evidências:** [relógio e fixtures isoladas](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/9236cbef2b2aef87a2f321ce2eb1b9ee45e517bb/tests/test_servico_reservas.py#L36-L89), [erros sem persistência](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/9236cbef2b2aef87a2f321ce2eb1b9ee45e517bb/tests/test_servico_reservas.py#L201-L221), [parametrização de erros HTTP](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/9236cbef2b2aef87a2f321ce2eb1b9ee45e517bb/tests/test_api_reservas.py#L105-L130).
 
-Os testes do serviço utilizam **uma política simulada que rejeita reservas**. As políticas concretas Strategy e seus testes de integração e de API foram adicionados nos PRs #23 e #24 ([ADR-0005](../adrs/0005-politicas-reserva-strategy.md)).
+Os testes do serviço utilizam **uma política simulada que rejeita reservas**. As políticas concretas Strategy e seus testes de integração e de API foram adicionados nos PRs #23 e #28 ([ADR-0005](../adrs/0005-politicas-reserva-strategy.md)).
 
 ## 4. Verificação contínua de qualidade
 
@@ -96,7 +96,7 @@ O Ruff verifica aspectos de estilo e formatação; ele não julga automaticament
 
 | Ponto | Situação atual | Próxima ação razoável |
 |---|---|---|
-| Políticas Strategy | Três políticas concretas conectadas à API e testadas, inclusive com pedidos simultâneos (PRs #23 e #24) | Revisar e integrar os PRs #23 a #26 (Issue #5) |
+| Políticas Strategy | Três políticas concretas conectadas à API e testadas, inclusive com pedidos simultâneos (PRs #23 e #28) | Revisar e integrar os PRs #23, #25, #26 e #28 (Issue #5) |
 | Observer de notificação | `ObservadorNotificacaoInterna` existe, mas não está registrado no publicador configurado para a API | Integrar e testar no fluxo real (Issue #6) |
 | Tratamento HTTP | A conversão de erros está centralizada, mas há `try/except` semelhante em mais de um endpoint | Considerar simplificação apenas se houver benefício claro e testes de regressão |
 | Qualidade automatizada | Testes e Ruff aprovados; há aviso de depreciação relacionado ao `TestClient` | Acompanhar compatibilidade das dependências, sem atualização desnecessária antes da entrega |
@@ -106,7 +106,7 @@ O Ruff verifica aspectos de estilo e formatação; ele não julga automaticament
 
 O código atual apresenta boas práticas concretas de legibilidade, separação de responsabilidades, controle explícito de recursos, dependências substituíveis e testes reproduzíveis. Essas práticas sustentam principalmente a **manutenibilidade e a testabilidade**, conforme discutido em [Atributos de qualidade](atributos-qualidade.md).
 
-A conclusão acadêmica sobre Clean Code deverá considerar a revisão do grupo e as entregas que faltam, especialmente a integração das políticas Strategy (PRs #23 a #26) e a integração final do Observer. Não se declara que o sistema está livre de problemas ou pronto para produção.
+A conclusão acadêmica sobre Clean Code deverá considerar a revisão do grupo e as entregas que faltam, especialmente a integração das políticas Strategy (PRs #23, #25, #26 e #28) e a integração final do Observer. Não se declara que o sistema está livre de problemas ou pronto para produção.
 
 ## 7. Documentos relacionados
 

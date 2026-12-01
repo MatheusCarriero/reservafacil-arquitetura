@@ -51,8 +51,8 @@ Os testes existentes de persistência e API serão aproveitados, evitando duplic
 | TI-07 | Criar reservas válidas em salas diferentes | Ambas registradas | Integrante 3 | Implementado — PR #18 |
 | TI-08 | Solicitar reserva com horário inicial posterior ou igual ao final | Solicitação rejeitada | Integrante 3 | Implementado — PR #19 |
 | TI-09 | Cancelar uma reserva válida | Estado e persistência atualizados conforme a regra definida | Integrante 3 | Implementado — PR #19 |
-| TI-10 | Aplicar política que rejeita uma reserva | Reserva não persistida | Integrante 4 | Implementado — PR #24 |
-| TI-11 | Substituir a estratégia de validação | Serviço utiliza a política selecionada | Integrante 4 | Implementado — PR #24 |
+| TI-10 | Aplicar política que rejeita uma reserva | Reserva não persistida | Integrante 4 | Implementado — PR #28 |
+| TI-11 | Substituir a estratégia de validação | Serviço utiliza a política selecionada | Integrante 4 | Implementado — PR #28 |
 | TI-12 | Criar reserva e publicar evento | Observadores registrados recebem o evento esperado | Integrantes 3 e 5 | Implementado e testado — PR #19 |
 | TI-13 | Cancelar reserva e publicar evento | Observadores recebem o evento de cancelamento | Integrantes 3 e 5 | Implementado e testado — PR #19 |
 | TI-14 | Executar GET /health | API responde com o status esperado | Integrantes 1 e 5 | Implementado — PR #1; rota detalhada no PR #12 |
@@ -95,7 +95,7 @@ Entre os cenários já cobertos estão:
 
 **Evidência:** [PR #13 — Persistência SQLite e cadastros](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/13).
 
-Os cenários de cadastros, reservas, conflitos, State e eventos foram implementados nos PRs #13 e #17 a #19. As políticas concretas Strategy e os respectivos testes foram implementados nos PRs #23 e #24 (Issue #5).
+Os cenários de cadastros, reservas, conflitos, State e eventos foram implementados nos PRs #13 e #17 a #19. As políticas concretas Strategy e os respectivos testes foram implementados nos PRs #23 e #28 (Issue #5).
 
 ### 5.5. Reservas, concorrência e eventos
 
@@ -213,7 +213,7 @@ O planejamento dos testes não substitui os testes unitários que cada integrant
 
 **Atualização: 30/11/2026.**
 
-**Status:** estrutura, SQLite, cadastros, State, reservas e Observer integrados à `main`. Políticas Strategy publicadas nos PRs #23 e #24, aguardando revisão.
+**Status:** estrutura, SQLite, cadastros, State, reservas e Observer integrados à `main`. Políticas Strategy publicadas nos PRs #23 e #28, aguardando revisão.
 
 - Estrutura e arquitetura: PRs #1 e #7 integrados.
 - Persistência e cadastros: PR #13 integrado.
@@ -221,6 +221,6 @@ O planejamento dos testes não substitui os testes unitários que cada integrant
 - Observer, logs JSON e health check detalhado: PRs #9 a #12 integrados.
 - Documentação do State: PR #20 em revisão.
 - Documentação transversal e C4 de contexto/contêineres: PR #16 em revisão.
-- Strategy: PRs #23 e #24, com ADR-0005 e diagrama no PR #26 (Issue #5).
+- Strategy: PRs #23 e #28, com ADR-0005 e diagrama no PR #26 (Issue #5).
 
 O GitHub Actions do PR #19 aprovou 100 testes, Ruff Check e Ruff Format. O plano deve ser atualizado após a integração das políticas Strategy e dos testes finais.

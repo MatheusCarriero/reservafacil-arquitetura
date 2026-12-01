@@ -150,7 +150,7 @@ O ReservaFácil possui a arquitetura em camadas, a persistência SQLite, os cada
 
 **Pendências em andamento:**
 
-- Issue #5 — políticas Strategy, ADR-0005 e evidências de SOLID publicadas nos PRs #23 a #26, aguardando revisão e integração.
+- Issue #5 — políticas Strategy, ADR-0005 e evidências de SOLID publicadas nos PRs #23, #25, #26 e #28, aguardando revisão e integração.
 - Issue #6 — conectar o observador de notificações internas ao fluxo principal da API.
 - Completar a documentação acadêmica de qualidade, trade-offs, evidências e a validação final do projeto.
 

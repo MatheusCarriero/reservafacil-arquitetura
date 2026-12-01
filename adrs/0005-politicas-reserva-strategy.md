@@ -1,6 +1,6 @@
 # ADR-0005 — Políticas de reserva com Strategy
 
-**Status:** Proposto para aceitação — implementação nos PRs #23 e #24.
+**Status:** Proposto para aceitação — implementação nos PRs #23 e #28.
 
 **Data:** 30/11/2026
 
@@ -99,7 +99,7 @@ Descartada porque não há necessidade de uma política decidir se a próxima ro
 
 ## Implementação e evidências
 
-**Pull Requests:** #23 (estratégias concretas) e #24 (integração ao serviço e transação).
+**Pull Requests:** #23 (estratégias concretas) e #28 (integração ao serviço e transação). O #28 reabre o #24, que foi integrado por engano na branch do #23 depois que ela já tinha sido fundida, e por isso não chegou à `main`.
 
 **Diagrama de classes:** [Strategy — políticas de reserva](../diagrams/classes-strategy-politicas.md)
 
