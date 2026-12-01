@@ -2,7 +2,7 @@
 
 Este documento mostra onde cada princípio SOLID aparece no código do ReservaFácil e qual problema ele resolveu ou evitou. A teoria não é repetida: cada seção traz o trecho real, o link permanente com o hash do commit e o efeito no projeto.
 
-Os links que apontam para os commits `2114eaa` e `6f0cbcb` correspondem às políticas Strategy dos PRs #23 e #29. Os demais apontam para a `main` no commit `9236cbe`.
+Os links que apontam para os commits `2114eaa` e `be27550` correspondem às políticas Strategy dos PRs #23 e #29. Os demais apontam para a `main` no commit `9236cbe`.
 
 ## 4.1 SRP — Princípio da Responsabilidade Única
 
@@ -71,11 +71,11 @@ Arquivo: `app/application/servico_reservas.py` (PR #29)
         return validar
 ```
 
-Link permanente: [app/application/servico_reservas.py, linhas 172-185](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/6f0cbcb1e7227392c46b2684e281d0a738830a2e/app/application/servico_reservas.py#L172-L185)
+Link permanente: [app/application/servico_reservas.py, linhas 172-185](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/app/application/servico_reservas.py#L172-L185)
 
 O laço sobre as políticas não conhece nenhuma classe concreta. Incluir, remover ou trocar uma política não exige alterar esse método: a escolha fica em `obter_politicas_reserva()`. O método foi reescrito uma única vez, na refatoração descrita na seção 4.6, para rodar dentro da transação, e não por causa de uma política nova.
 
-Link permanente: [app/api/dependencies.py, linhas 57-79](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/6f0cbcb1e7227392c46b2684e281d0a738830a2e/app/api/dependencies.py#L57-L79)
+Link permanente: [app/api/dependencies.py, linhas 57-79](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/app/api/dependencies.py#L57-L79)
 
 O mesmo princípio aparece no padrão State. A classe base `EstadoReserva` bloqueia todas as transições, e um novo estado é uma nova subclasse que sobrescreve só o que permite.
 
@@ -108,7 +108,7 @@ def test_politicas_sao_intercambiaveis_pelo_contrato():
 
 Link permanente: [tests/test_politicas_reserva.py, linhas 111-119](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/2114eaa66a41d055d8621cdf6029544355d3c59e/tests/test_politicas_reserva.py#L111-L119)
 
-Link permanente da troca de estratégia no serviço: [tests/test_integracao_politicas.py, linhas 108-127](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/6f0cbcb1e7227392c46b2684e281d0a738830a2e/tests/test_integracao_politicas.py#L108-L127)
+Link permanente da troca de estratégia no serviço: [tests/test_integracao_politicas.py, linhas 108-127](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/tests/test_integracao_politicas.py#L108-L127)
 
 O repositório também é substituível. Um teste troca o `RepositorioReservasSQLite` por uma subclasse que simula uma alteração concorrente, e o serviço continua respeitando o contrato, recusando a transição:
 
@@ -146,7 +146,7 @@ class PublicadorEventosReserva(Protocol):
     def publicar(self, evento: EventoReserva) -> None: ...
 ```
 
-Link permanente: [app/domain/contratos.py, linhas 69-84](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/6f0cbcb1e7227392c46b2684e281d0a738830a2e/app/domain/contratos.py#L69-L84)
+Link permanente: [app/domain/contratos.py, linhas 69-84](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/app/domain/contratos.py#L69-L84)
 
 **Efeito:**
 
@@ -174,11 +174,11 @@ Arquivo: `app/application/servico_reservas.py`
     ) -> None:
 ```
 
-Link permanente: [app/application/servico_reservas.py, linhas 44-58](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/6f0cbcb1e7227392c46b2684e281d0a738830a2e/app/application/servico_reservas.py#L44-L58)
+Link permanente: [app/application/servico_reservas.py, linhas 44-58](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/app/application/servico_reservas.py#L44-L58)
 
 A composição, com as classes concretas, fica em `app/api/dependencies.py`:
 
-Link permanente: [app/api/dependencies.py, linhas 72-79](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/6f0cbcb1e7227392c46b2684e281d0a738830a2e/app/api/dependencies.py#L72-L79)
+Link permanente: [app/api/dependencies.py, linhas 72-79](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/app/api/dependencies.py#L72-L79)
 
 **Efeito:**
 
@@ -206,9 +206,9 @@ Durante a Issue #5, o código de aplicação das políticas foi refatorado (PR #
 
 Link permanente: [app/application/servico_reservas.py, linhas 169-178](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/9236cbef2b2aef87a2f321ce2eb1b9ee45e517bb/app/application/servico_reservas.py#L169-L178)
 
-**Depois** (commit `6f0cbcb`): o serviço entrega ao repositório uma função que aplica as políticas, e o repositório a executa dentro do `BEGIN IMMEDIATE`, com a contagem feita na mesma transação.
+**Depois** (commit `be27550`): o serviço entrega ao repositório uma função que aplica as políticas, e o repositório a executa dentro do `BEGIN IMMEDIATE`, com a contagem feita na mesma transação.
 
-Links permanentes: [servico_reservas.py, linhas 172-185](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/6f0cbcb1e7227392c46b2684e281d0a738830a2e/app/application/servico_reservas.py#L172-L185) e [repositorio_reservas_sqlite.py, linhas 54-82](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/6f0cbcb1e7227392c46b2684e281d0a738830a2e/app/infrastructure/repositorios/repositorio_reservas_sqlite.py#L54-L82)
+Links permanentes: [servico_reservas.py, linhas 172-185](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/app/application/servico_reservas.py#L172-L185) e [repositorio_reservas_sqlite.py, linhas 54-82](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/be275504dd8cbacd19772a856d0a5b5c7f3a93ec/app/infrastructure/repositorios/repositorio_reservas_sqlite.py#L54-L82)
 
 **Code smell removido:** condição de corrida entre a leitura da contagem e a gravação (*check-then-act*). Duas requisições simultâneas liam a mesma contagem e ambas passavam pelo limite.
 
