@@ -16,7 +16,7 @@ O objetivo é identificar o que já foi desenvolvido, o que ainda está pendente
 | Diagrama C4 — Contexto | Integrante 5 | Pendente |
 | Diagrama C4 — Contêineres | Integrante 5 | Pendente |
 | Diagrama C4 — Componentes | Integrante 1 | Versão inicial integrada à main — PR #7 |
-| Diagrama de sequência | Integrante 3 | Pendente |
+| Diagrama de sequência | Integrante 3 | Implementado na branch `feat/reservas-state` — aguardando PR — [diagrams/sequencia-reservas.md](../diagrams/sequencia-reservas.md) |
 | Descrição dos três atributos de qualidade prioritários | Grupo | Pendente |
 | Trade-offs arquiteturais | Grupo | Parcialmente documentados |
 | Documentação de implantação | Grupo | Pendente |
@@ -27,7 +27,7 @@ O objetivo é identificar o que já foi desenvolvido, o que ainda está pendente
 |---|---|---|---|
 | ADR-0001 | Arquitetura monolítica modular | Integrante 1 | Integrado à main — PR #7 |
 | ADR-0002 | Persistência SQLite | Integrante 2 | Integrado à main — PR #13 |
-| ADR-0003 | Regras e organização da aplicação | Integrante 3 | Pendente |
+| ADR-0003 | Serviço de reservas na camada Application e estados com State | Integrante 3 | Implementado na branch `feat/reservas-state` — aguardando PR — [ADR-0003](../adrs/0003-servico-reservas-e-state.md) |
 | ADR-0004 | Implantação e operação | Integrante 5, com apoio do grupo | Pendente |
 | ADR-0005 | Políticas de reserva | Integrante 4 | Pendente |
 
@@ -53,7 +53,7 @@ A existência de interfaces não comprova, isoladamente, a aplicação completa 
 
 | Padrão | Responsável | Situação |
 |---|---|---|
-| State | Integrante 3 | Pendente |
+| State | Integrante 3 | Implementado na branch `feat/reservas-state` — aguardando PR — [diagrama de classes](../diagrams/classes-state-reserva.md) |
 | Strategy | Integrante 4 | Pendente |
 | Observer | Integrante 5 | Publicado nos PRs #9 a #12 — aguardando revisão e integração |
 
@@ -76,7 +76,7 @@ Para cada padrão serão necessários:
 | Testes iniciais de domínio | Integrante 1 | Integrados à main — PR #7 |
 | Testes dos repositórios SQLite | Integrante 2 | Implementados e integrados à main — PR #13 |
 | Testes dos endpoints de cadastro | Integrante 2 | Implementados e integrados à main — PR #13 |
-| Testes de reservas e conflitos | Integrante 3 | Pendente |
+| Testes de reservas e conflitos | Integrante 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
 | Testes das políticas | Integrante 4 | Pendente |
 | Testes de eventos | Integrante 5 | Aguardando revisão e integração dos PRs do Observer |
 | Testes de integração | Integrante 1, com apoio do grupo | Plano integrado à main — PR #14; implementação parcial para cadastros e persistência |

@@ -44,17 +44,17 @@ Os testes existentes de persistência e API serão aproveitados, evitando duplic
 |---|---|---|---|---|
 | TI-01 | Cadastrar usuário válido | Usuário persistido e recuperável | Integrante 2 | Implementado — PR #13 |
 | TI-02 | Cadastrar sala válida | Sala persistida e recuperável | Integrante 2 | Implementado — PR #13 |
-| TI-03 | Criar reserva com usuário e sala existentes | Reserva registrada | Integrantes 2 e 3 | Pendente |
-| TI-04 | Tentar reservar uma sala inexistente | Operação rejeitada | Integrante 3 | Pendente |
-| TI-05 | Criar reservas com horários sobrepostos na mesma sala | Conflito detectado e segunda reserva rejeitada | Integrantes 2 e 3 | Pendente |
-| TI-06 | Criar reservas simultâneas para o mesmo horário | Não permitir duas reservas conflitantes persistidas | Integrantes 2 e 3 | Pendente |
-| TI-07 | Criar reservas válidas em salas diferentes | Ambas registradas | Integrante 3 | Pendente |
-| TI-08 | Solicitar reserva com horário inicial posterior ou igual ao final | Solicitação rejeitada | Integrante 3 | Pendente |
-| TI-09 | Cancelar uma reserva válida | Estado e persistência atualizados conforme a regra definida | Integrante 3 | Pendente |
+| TI-03 | Criar reserva com usuário e sala existentes | Reserva registrada | Integrantes 2 e 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
+| TI-04 | Tentar reservar uma sala inexistente | Operação rejeitada | Integrante 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
+| TI-05 | Criar reservas com horários sobrepostos na mesma sala | Conflito detectado e segunda reserva rejeitada | Integrantes 2 e 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
+| TI-06 | Criar reservas simultâneas para o mesmo horário | Não permitir duas reservas conflitantes persistidas | Integrantes 2 e 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
+| TI-07 | Criar reservas válidas em salas diferentes | Ambas registradas | Integrante 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
+| TI-08 | Solicitar reserva com horário inicial posterior ou igual ao final | Solicitação rejeitada | Integrante 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
+| TI-09 | Cancelar uma reserva válida | Estado e persistência atualizados conforme a regra definida | Integrante 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
 | TI-10 | Aplicar política que rejeita uma reserva | Reserva não persistida | Integrante 4 | Pendente |
 | TI-11 | Substituir a estratégia de validação | Serviço utiliza a política selecionada | Integrante 4 | Pendente |
-| TI-12 | Criar reserva e publicar evento | Observadores registrados recebem o evento esperado | Integrantes 3 e 5 | Aguardando integração |
-| TI-13 | Cancelar reserva e publicar evento | Observadores recebem o evento de cancelamento | Integrantes 3 e 5 | Aguardando integração |
+| TI-12 | Criar reserva e publicar evento | Observadores registrados recebem o evento esperado | Integrantes 3 e 5 | Implementado na branch `feat/reservas-state` — aguardando PR |
+| TI-13 | Cancelar reserva e publicar evento | Observadores recebem o evento de cancelamento | Integrantes 3 e 5 | Implementado na branch `feat/reservas-state` — aguardando PR |
 | TI-14 | Executar GET /health | API responde com o status esperado | Integrantes 1 e 5 | Básico implementado; versão detalhada pendente |
 | TI-15 | Recuperar registros após encerramento da conexão de escrita | Registros permanecem disponíveis em nova conexão SQLite | Integrante 2 | Coberto pelos testes de persistência do PR #13 |
 
@@ -181,6 +181,8 @@ A equipe deverá confirmar:
 7. Se falhas nos observadores deverão afetar ou não a operação principal.
 
 Essas decisões devem ser alinhadas aos integrantes responsáveis e documentadas quando necessário.
+
+**Atualização — Issue #4:** os itens 1 a 7 foram propostos no [ADR-0003](../adrs/0003-servico-reservas-e-state.md): horários com fuso obrigatório e gravados em UTC; reservas consecutivas permitidas; transições definidas pelo padrão State; reservas canceladas liberam o horário; códigos HTTP 404, 409 e 422; criação protegida por `BEGIN IMMEDIATE`; falhas de observadores isoladas pelo publicador, sem afetar a operação principal.
 
 ## 8. Critérios de conclusão
 
