@@ -39,11 +39,11 @@ Cada ADR deverá apresentar contexto, decisão, alternativas, consequências pos
 
 | Princípio | Evidência esperada | Situação |
 |---|---|---|
-| SRP — Responsabilidade Única | Separação coerente das responsabilidades entre classes e serviços | Pendente de comprovação |
-| OCP — Aberto/Fechado | Inclusão de novas políticas sem modificar o serviço principal | Pendente |
-| LSP — Substituição de Liskov | Implementações intercambiáveis respeitando seus contratos | Pendente |
-| ISP — Segregação de Interfaces | Interfaces específicas para responsabilidades distintas | Contratos criados; uso pendente |
-| DIP — Inversão de Dependências | Serviços dependendo de abstrações em vez de repositórios concretos | Aplicado no ServicoReservas (PR #19); documentação SOLID pendente |
+| SRP — Responsabilidade Única | Separação coerente das responsabilidades entre classes e serviços | Documentado em [4-solid.md](4-solid.md) — rotas, serviço, repositório e políticas |
+| OCP — Aberto/Fechado | Inclusão de novas políticas sem modificar o serviço principal | Documentado em [4-solid.md](4-solid.md) — Strategy e State |
+| LSP — Substituição de Liskov | Implementações intercambiáveis respeitando seus contratos | Documentado em [4-solid.md](4-solid.md) — políticas, repositório e estados |
+| ISP — Segregação de Interfaces | Interfaces específicas para responsabilidades distintas | Documentado em [4-solid.md](4-solid.md) — contratos `Protocol` separados |
+| DIP — Inversão de Dependências | Serviços dependendo de abstrações em vez de repositórios concretos | Documentado em [4-solid.md](4-solid.md) — ServicoReservas e composição em `dependencies.py` |
 
 **Responsabilidade:** o Integrante 4 coordena as evidências SOLID, com participação dos integrantes responsáveis pelo código.
 

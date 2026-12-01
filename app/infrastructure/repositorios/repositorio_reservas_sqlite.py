@@ -1,8 +1,9 @@
 import sqlite3
 from datetime import UTC, datetime
 
+from app.domain.contratos import ValidadorContextoReserva
 from app.domain.estados_reserva import StatusReserva
-from app.domain.modelos import Reserva, SolicitacaoReserva
+from app.domain.modelos import ContextoPoliticaReserva, Reserva, SolicitacaoReserva
 from app.infrastructure.database import Database
 
 # Reservas canceladas liberam o horario; as demais continuam ocupando a sala.
@@ -17,6 +18,10 @@ _CONSULTA_CONFLITO = """
 
 _COLUNAS = "id, usuario_id, sala_id, inicio, fim, status"
 
+_CONSULTA_ATIVAS_USUARIO = (
+    "SELECT COUNT(*) FROM reservas WHERE usuario_id = ? AND status = ?"
+)
+
 
 def _para_texto(momento: datetime) -> str:
     # Formato fixo em UTC: a comparacao de texto no SQLite segue a ordem
@@ -24,6 +29,14 @@ def _para_texto(momento: datetime) -> str:
     if momento.tzinfo is None:
         raise ValueError("Datas de reserva precisam informar o fuso horario.")
     return momento.astimezone(UTC).isoformat(timespec="microseconds")
+
+
+def _contar_ativas(connection: sqlite3.Connection, usuario_id: int) -> int:
+    row = connection.execute(
+        _CONSULTA_ATIVAS_USUARIO,
+        (usuario_id, StatusReserva.ATIVA.value),
+    ).fetchone()
+    return row[0]
 
 
 class RepositorioReservasSQLite:
@@ -38,7 +51,11 @@ class RepositorioReservasSQLite:
             ).fetchone()
         return row is not None
 
-    def criar_se_disponivel(self, solicitacao: SolicitacaoReserva) -> int | None:
+    def criar_se_disponivel(
+        self,
+        solicitacao: SolicitacaoReserva,
+        validar_contexto: ValidadorContextoReserva | None = None,
+    ) -> int | None:
         inicio = _para_texto(solicitacao.inicio)
         fim = _para_texto(solicitacao.fim)
 
@@ -48,6 +65,17 @@ class RepositorioReservasSQLite:
                 # Assim, duas solicitacoes simultaneas nao conseguem verificar
                 # o mesmo horario livre e inserir reservas conflitantes.
                 connection.execute("BEGIN IMMEDIATE")
+                if validar_contexto is not None:
+                    # As politicas rodam sob o mesmo bloqueio: um limite por
+                    # usuario nao pode ser furado por pedidos simultaneos.
+                    # Se uma politica recusar, a excecao desfaz a transacao.
+                    validar_contexto(
+                        ContextoPoliticaReserva(
+                            quantidade_reservas_ativas_usuario=_contar_ativas(
+                                connection, solicitacao.usuario_id
+                            ),
+                        )
+                    )
                 conflito = connection.execute(
                     _CONSULTA_CONFLITO,
                     (solicitacao.sala_id, fim, inicio),
@@ -109,11 +137,7 @@ class RepositorioReservasSQLite:
 
     def contar_ativas_por_usuario(self, usuario_id: int) -> int:
         with self.database.conectar() as connection:
-            row = connection.execute(
-                "SELECT COUNT(*) FROM reservas WHERE usuario_id = ? AND status = ?",
-                (usuario_id, StatusReserva.ATIVA.value),
-            ).fetchone()
-        return row[0]
+            return _contar_ativas(connection, usuario_id)
 
     def atualizar_status(
         self,
