@@ -7,6 +7,7 @@ from app.domain.contratos import (
     RepositorioReservas,
     RepositorioSalas,
     RepositorioUsuarios,
+    ValidadorContextoReserva,
 )
 from app.domain.estados_reserva import StatusReserva
 from app.domain.eventos import EventoReserva, TipoEventoReserva
@@ -61,9 +62,11 @@ class ServicoReservas:
         self._validar_horario(solicitacao.inicio, solicitacao.fim)
         self._garantir_usuario(solicitacao.usuario_id)
         self._garantir_sala_ativa(solicitacao.sala_id)
-        self._aplicar_politicas(solicitacao)
 
-        reserva_id = self._reservas.criar_se_disponivel(solicitacao)
+        reserva_id = self._reservas.criar_se_disponivel(
+            solicitacao,
+            validar_contexto=self._validador_de_politicas(solicitacao),
+        )
         if reserva_id is None:
             raise ConflitoHorarioError(
                 "A sala ja possui reserva em horario sobreposto."
@@ -166,16 +169,20 @@ class ServicoReservas:
         if not self._garantir_sala(sala_id).ativa:
             raise SalaInativaError("A sala esta inativa e nao aceita reservas.")
 
-    def _aplicar_politicas(self, solicitacao: SolicitacaoReserva) -> None:
+    def _validador_de_politicas(
+        self,
+        solicitacao: SolicitacaoReserva,
+    ) -> ValidadorContextoReserva | None:
+        # O servico nao conhece as politicas concretas (Strategy): apenas
+        # aplica cada uma ao contexto que o repositorio calcula na transacao.
         if not self._politicas:
-            return
-        contexto = ContextoPoliticaReserva(
-            quantidade_reservas_ativas_usuario=(
-                self._reservas.contar_ativas_por_usuario(solicitacao.usuario_id)
-            ),
-        )
-        for politica in self._politicas:
-            politica.validar(solicitacao, contexto)
+            return None
+
+        def validar(contexto: ContextoPoliticaReserva) -> None:
+            for politica in self._politicas:
+                politica.validar(solicitacao, contexto)
+
+        return validar
 
     def _salvar_transicao(self, anterior: Reserva, nova: Reserva) -> None:
         atualizou = self._reservas.atualizar_status(
