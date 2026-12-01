@@ -44,18 +44,18 @@ Os testes existentes de persistência e API serão aproveitados, evitando duplic
 |---|---|---|---|---|
 | TI-01 | Cadastrar usuário válido | Usuário persistido e recuperável | Integrante 2 | Implementado — PR #13 |
 | TI-02 | Cadastrar sala válida | Sala persistida e recuperável | Integrante 2 | Implementado — PR #13 |
-| TI-03 | Criar reserva com usuário e sala existentes | Reserva registrada | Integrantes 2 e 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
-| TI-04 | Tentar reservar uma sala inexistente | Operação rejeitada | Integrante 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
-| TI-05 | Criar reservas com horários sobrepostos na mesma sala | Conflito detectado e segunda reserva rejeitada | Integrantes 2 e 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
-| TI-06 | Criar reservas simultâneas para o mesmo horário | Não permitir duas reservas conflitantes persistidas | Integrantes 2 e 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
-| TI-07 | Criar reservas válidas em salas diferentes | Ambas registradas | Integrante 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
-| TI-08 | Solicitar reserva com horário inicial posterior ou igual ao final | Solicitação rejeitada | Integrante 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
-| TI-09 | Cancelar uma reserva válida | Estado e persistência atualizados conforme a regra definida | Integrante 3 | Implementado na branch `feat/reservas-state` — aguardando PR |
+| TI-03 | Criar reserva com usuário e sala existentes | Reserva registrada | Integrantes 2 e 3 | Implementado — PR #19 |
+| TI-04 | Tentar reservar uma sala inexistente | Operação rejeitada | Integrante 3 | Implementado — PR #19 |
+| TI-05 | Criar reservas com horários sobrepostos na mesma sala | Conflito detectado e segunda reserva rejeitada | Integrantes 2 e 3 | Implementado — PRs #18 e #19 |
+| TI-06 | Criar reservas simultâneas para o mesmo horário | Não permitir duas reservas conflitantes persistidas | Integrantes 2 e 3 | Implementado — PR #18 (teste com 8 threads) |
+| TI-07 | Criar reservas válidas em salas diferentes | Ambas registradas | Integrante 3 | Implementado — PR #18 |
+| TI-08 | Solicitar reserva com horário inicial posterior ou igual ao final | Solicitação rejeitada | Integrante 3 | Implementado — PR #19 |
+| TI-09 | Cancelar uma reserva válida | Estado e persistência atualizados conforme a regra definida | Integrante 3 | Implementado — PR #19 |
 | TI-10 | Aplicar política que rejeita uma reserva | Reserva não persistida | Integrante 4 | Pendente |
 | TI-11 | Substituir a estratégia de validação | Serviço utiliza a política selecionada | Integrante 4 | Pendente |
-| TI-12 | Criar reserva e publicar evento | Observadores registrados recebem o evento esperado | Integrantes 3 e 5 | Implementado na branch `feat/reservas-state` — aguardando PR |
-| TI-13 | Cancelar reserva e publicar evento | Observadores recebem o evento de cancelamento | Integrantes 3 e 5 | Implementado na branch `feat/reservas-state` — aguardando PR |
-| TI-14 | Executar GET /health | API responde com o status esperado | Integrantes 1 e 5 | Básico implementado; versão detalhada pendente |
+| TI-12 | Criar reserva e publicar evento | Observadores registrados recebem o evento esperado | Integrantes 3 e 5 | Implementado e testado — PR #19 |
+| TI-13 | Cancelar reserva e publicar evento | Observadores recebem o evento de cancelamento | Integrantes 3 e 5 | Implementado e testado — PR #19 |
+| TI-14 | Executar GET /health | API responde com o status esperado | Integrantes 1 e 5 | Implementado — PR #1; rota detalhada no PR #12 |
 | TI-15 | Recuperar registros após encerramento da conexão de escrita | Registros permanecem disponíveis em nova conexão SQLite | Integrante 2 | Coberto pelos testes de persistência do PR #13 |
 
 ## 5. Testes automatizados já implementados
@@ -95,9 +95,17 @@ Entre os cenários já cobertos estão:
 
 **Evidência:** [PR #13 — Persistência SQLite e cadastros](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/13).
 
-Os testes existentes não representam a conclusão de todos os cenários deste planejamento. A implementação de reservas, conflitos, Strategy, State e integração dos eventos continua pendente.
+Os cenários de cadastros, reservas, conflitos, State e eventos foram implementados nos PRs #13 e #17 a #19. As políticas concretas Strategy e os respectivos testes continuam pendentes (Issue #5).
 
-## 6. Cenários críticos pendentes
+### 5.5. Reservas, concorrência e eventos
+
+- PR #17: transições entre os estados ativa, cancelada e concluída.
+- PR #18: persistência, fusos horários, conflitos e concorrência no SQLite.
+- PR #19: criação, consulta, disponibilidade, cancelamento e conclusão pela API.
+- PR #19: testes de publicação dos eventos de criação e cancelamento.
+- PRs #9 a #12: observadores, logs JSON e verificações de saúde.
+
+## 6. Cenários críticos: cobertos e pendentes
 
 ### 6.1. Conflito entre reservas
 
@@ -135,7 +143,7 @@ Os testes existentes não representam a conclusão de todos os cenários deste p
 
 - Não existem duas reservas conflitantes persistidas após a execução.
 
-**Observação:** o contrato `criar_se_disponivel` já está definido, mas a garantia de atomicidade ainda precisa ser implementada e validada.
+**Evidência:** o PR #18 implementou a criação atômica com `BEGIN IMMEDIATE` e testou oito solicitações simultâneas para a mesma sala e horário.
 
 ### 6.3. Integração com políticas de reserva
 
@@ -166,23 +174,20 @@ Os testes existentes não representam a conclusão de todos os cenários deste p
 - O evento corresponde à reserva efetivamente criada.
 - Os identificadores e o tipo do evento estão corretos.
 
-O momento de publicação e o tratamento de falhas dos observadores deverão ser definidos durante a integração.
+A publicação ocorre após a persistência, conforme o PR #19. O publicador isola falhas de observadores, conforme o PR #9.
 
-## 7. Decisões pendentes antes da implementação
+## 7. Decisões adotadas e riscos remanescentes
 
-A equipe deverá confirmar:
+As decisões de fusos horários, períodos consecutivos, transições State, cancelamento, códigos HTTP e controle de concorrência estão documentadas no [ADR-0003](../adrs/0003-servico-reservas-e-state.md) e implementadas nos PRs #17 a #19.
 
-1. Como serão representados e validados os fusos horários.
-2. Se reservas consecutivas, sem sobreposição real, serão permitidas.
-3. Quais transições de estado serão aceitas.
-4. Como o cancelamento afetará a disponibilidade.
-5. Quais códigos HTTP serão utilizados em cada erro.
-6. Como serão tratadas transações e solicitações concorrentes no SQLite.
-7. Se falhas nos observadores deverão afetar ou não a operação principal.
+- Horários devem ter fuso e são normalizados para UTC.
+- Reservas consecutivas são permitidas; reservas sobrepostas, bloqueadas.
+- Reservas canceladas liberam o horário.
+- Mudanças de estado são controladas pelo padrão State.
+- A criação usa `BEGIN IMMEDIATE` para proteger contra gravações simultâneas conflitantes.
+- Os eventos de criação e cancelamento são publicados após a persistência, com falhas isoladas por observador.
 
-Essas decisões devem ser alinhadas aos integrantes responsáveis e documentadas quando necessário.
-
-**Atualização — Issue #4:** os itens 1 a 7 foram propostos no [ADR-0003](../adrs/0003-servico-reservas-e-state.md): horários com fuso obrigatório e gravados em UTC; reservas consecutivas permitidas; transições definidas pelo padrão State; reservas canceladas liberam o horário; códigos HTTP 404, 409 e 422; criação protegida por `BEGIN IMMEDIATE`; falhas de observadores isoladas pelo publicador, sem afetar a operação principal.
+**Risco pendente:** políticas que dependem de contagem, como limite de reservas por usuário, exigem cuidado com concorrência. A implementação das estratégias concretas ainda depende da Issue #5.
 
 ## 8. Critérios de conclusão
 
@@ -208,35 +213,14 @@ O planejamento dos testes não substitui os testes unitários que cada integrant
 
 **Atualização: 30/11/2026.**
 
-**Status: Planejamento documentado; implementação parcial dos testes de API e persistência.**
+**Status:** estrutura, SQLite, cadastros, State, reservas e Observer integrados à `main`. As políticas Strategy concretas continuam pendentes.
 
-### Estrutura, arquitetura e documentação
+- Estrutura e arquitetura: PRs #1 e #7 integrados.
+- Persistência e cadastros: PR #13 integrado.
+- Reservas e State: PRs #17, #18 e #19 integrados.
+- Observer, logs JSON e health check detalhado: PRs #9 a #12 integrados.
+- Documentação do State: PR #20 em revisão.
+- Documentação transversal e C4 de contexto/contêineres: PR #16 em revisão.
+- Strategy e SOLID: entrega do Integrante 4 pendente (Issue #5).
 
-- PR #1 — Estrutura inicial: integrado à main.
-- PR #7 — Arquitetura e contratos: integrado à main.
-- PR #8 — Contexto acadêmico e matriz de requisitos: integrado à main.
-- PR #13 — Persistência SQLite e cadastros: integrado à main.
-- PR #14 — Plano de testes de integração: integrado à main.
-
-### Desenvolvimento dos módulos
-
-- Integrante 2 — SQLite e cadastros: implementação integrada à main.
-- Integrante 3 — Reservas e State: aguardando desenvolvimento e integração.
-- Integrante 4 — Strategy e SOLID: aguardando desenvolvimento e integração.
-- Integrante 5 — Observer e observabilidade: PRs #9, #10, #11 e #12 publicados, aguardando revisão e integração.
-
-### Próximas atividades
-
-As prioridades serão:
-
-- Revisar e integrar os PRs de Observer e observabilidade.
-- Implementar os cenários de criação e cancelamento de reservas.
-- Validar conflitos de horários e concorrência.
-- Implementar e testar as políticas Strategy.
-- Validar as transições de estado das reservas.
-- Integrar e testar a publicação dos eventos Observer.
-- Ampliar os testes dos endpoints e mecanismos de observabilidade.
-
-As funcionalidades ainda não integradas à main não serão consideradas concluídas.
-
-O plano será atualizado conforme os Pull Requests forem revisados e integrados.
+O GitHub Actions do PR #19 aprovou 100 testes, Ruff Check e Ruff Format. O plano deve ser atualizado após a integração das políticas Strategy e dos testes finais.

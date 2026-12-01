@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposto — aguardando revisão no Pull Request da Issue #4.
+Proposto para aceitação — implementação integrada à main nos PRs #17, #18 e #19; documentação no PR #20.
 
 ## Contexto
 
@@ -98,7 +98,9 @@ Descartada porque o SQLite não oferece restrição nativa de sobreposição de 
 
 **Issue relacionada:** [Issue #4 — Reservas e padrão State](https://github.com/MatheusCarriero/reservafacil-arquitetura/issues/4)
 
-**Pull Request:** a ser vinculado após a abertura.
+**Pull Requests de implementação:** [#17 — State](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/17), [#18 — SQLite](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/18) e [#19 — Serviço e API](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/19).
+
+**Pull Request desta documentação:** [#20 — ADR-0003 e diagramas](https://github.com/MatheusCarriero/reservafacil-arquitetura/pull/20).
 
 Arquivos principais:
 
@@ -114,4 +116,13 @@ Diagramas:
 - [Sequência — criar e cancelar reserva](../diagrams/sequencia-reservas.md)
 - [Classes — padrão State da reserva](../diagrams/classes-state-reserva.md)
 
-Os links permanentes para as linhas de código serão adicionados após a revisão e a integração do Pull Request.
+### Links permanentes para evidências de implementação
+
+- [Classes dos estados e transições State](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/1d4019729228f67a0957a02c215eed2b62180918/app/domain/estados_reserva.py#L44-L77).
+- [Entidade Reserva e delegação das transições](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/1d4019729228f67a0957a02c215eed2b62180918/app/domain/modelos.py#L39-L56).
+- [Transação de criação com BEGIN IMMEDIATE](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/9a4dba75944043cc53ed5f3267faeeca939e6a6d/app/infrastructure/repositorios/repositorio_reservas_sqlite.py#L41-L69).
+- [Teste de concorrência com oito threads](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/9a4dba75944043cc53ed5f3267faeeca939e6a6d/tests/test_repositorio_reservas.py#L147-L180).
+- [Serviço de reservas: criação e publicação de eventos](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/7e9741316ad2a6880cea710bf59558794cc99a02/app/application/servico_reservas.py#L59-L84).
+- [Rotas HTTP de reservas](https://github.com/MatheusCarriero/reservafacil-arquitetura/blob/7e9741316ad2a6880cea710bf59558794cc99a02/app/api/reservas.py#L77-L150).
+
+As referências utilizam hashes de commits específicos, preservando as evidências mesmo após novos merges.
