@@ -1,108 +1,142 @@
-
 # ReservaFácil
 
-Sistema de gerenciamento de reservas de salas desenvolvido para o
-Trabalho Final da disciplina de Arquitetura de Software.
+API acadêmica para gerenciamento de reservas de salas, desenvolvida como trabalho final da disciplina de **Arquitetura de Software**.
+
+O projeto permite cadastrar usuários e salas, criar e consultar reservas, verificar a disponibilidade de horários e controlar o cancelamento e a conclusão das reservas, com persistência em SQLite.
 
 ## Objetivo
 
-Permitir o gerenciamento de salas e reservas, evitando conflitos
-de horários e aplicando regras de negócio.
+Centralizar o gerenciamento de salas e impedir reservas conflitantes, demonstrando decisões arquiteturais justificadas, separação de responsabilidades, testes automatizados e aplicação de padrões de projeto em um problema real.
 
 ## Tecnologias
 
-- Python 3.13
-- FastAPI
-- SQLite (`sqlite3`)
-- Ruff
-- Pytest
+- **Python 3.13** — linguagem principal.
+- **FastAPI e Pydantic** — API HTTP e validação dos dados de entrada.
+- **SQLite (`sqlite3`)** — persistência local.
+- **Pytest** — testes automatizados.
+- **Ruff** — lint e formatação.
+- **GitHub Actions** — integração contínua.
+- **Mermaid** — diagramas de arquitetura e comportamento.
 
-## Requisitos
+## Arquitetura
 
-- Python 3.13
-- Git
+O ReservaFácil segue uma arquitetura de **monolito modular em camadas**, organizada em:
 
-## Instalação
+| Camada | Diretório | Responsabilidade |
+|---|---|---|
+| API | `app/api/` | Endpoints HTTP, validação e respostas |
+| Application | `app/application/` | Coordenação dos casos de uso de reservas |
+| Domain | `app/domain/` | Entidades, regras, estados, eventos e contratos |
+| Infrastructure | `app/infrastructure/` | SQLite, repositórios, publicador de eventos e logging |
 
-Clone o repositório:
+A decisão e suas alternativas estão documentadas no [ADR-0001](adrs/0001-estrutura-geral.md).
 
-```bash
-git clone https://github.com/MatheusCarriero/reservafacil-arquitetura.git
-cd reservafacil-arquitetura
-```
+### Padrões de projeto
 
-Crie o ambiente virtual:
+- **State — implementado:** controla transições entre os estados `ativa`, `cancelada` e `concluida` de uma reserva. Consulte o [ADR-0003](adrs/0003-servico-reservas-e-state.md) e o [diagrama de classes](diagrams/classes-state-reserva.md).
+- **Observer — implementado:** publica eventos de criação e cancelamento de reservas para observadores registrados. O fluxo principal registra o observador de log; o observador de notificações internas existe, mas sua conexão à API ainda está pendente. Consulte o [ADR-0004](adrs/0004-observer-e-observabilidade.md).
+- **Strategy — pendente de integração:** as políticas de reserva e a documentação de SOLID estão previstas na [Issue #5](https://github.com/MatheusCarriero/reservafacil-arquitetura/issues/5). O contrato para políticas já existe, mas as políticas concretas ainda não foram integradas à aplicação.
 
-```bash
-python -m venv .venv
-```
+## Requisitos e instalação
 
-Ative o ambiente no PowerShell:
+É necessário ter **Python 3.13** e **Git** instalados.
 
 ```powershell
+git clone https://github.com/MatheusCarriero/reservafacil-arquitetura.git
+cd reservafacil-arquitetura
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-Instale as dependências:
-
-```bash
 python -m pip install -r requirements.txt
 ```
 
-## Executar a aplicação
+Os comandos de ativação acima são para **Windows PowerShell**.
 
-```bash
+## Execução
+
+Com o ambiente virtual ativado:
+
+```powershell
 python -m uvicorn app.main:app --reload
 ```
 
-Acesse a documentação interativa:
+Endereços locais:
 
-http://127.0.0.1:8000/docs
+- **Documentação interativa (Swagger):** http://127.0.0.1:8000/docs
+- **Health check básico:** http://127.0.0.1:8000/health
+- **Health check detalhado:** http://127.0.0.1:8000/health/detalhes
 
-Verificação de funcionamento:
+O banco SQLite é inicializado automaticamente. Por padrão, é utilizado `data/reservafacil.db`. O caminho pode ser alterado por meio da variável de ambiente `RESERVAFACIL_DATABASE`.
 
-http://127.0.0.1:8000/health
+## Endpoints principais
 
-## Qualidade do código
+| Método | Rota | Finalidade |
+|---|---|---|
+| `POST` | `/usuarios` | Cadastrar usuário |
+| `GET` | `/usuarios` | Listar usuários |
+| `GET` | `/usuarios/{usuario_id}` | Consultar usuário |
+| `POST` | `/salas` | Cadastrar sala |
+| `GET` | `/salas` | Listar salas, com filtro `apenas_ativas` |
+| `GET` | `/salas/{sala_id}` | Consultar sala |
+| `POST` | `/reservas` | Criar reserva |
+| `GET` | `/reservas` | Listar reservas, com filtros por usuário, sala e status |
+| `GET` | `/reservas/disponibilidade` | Consultar disponibilidade de sala e período |
+| `GET` | `/reservas/{reserva_id}` | Consultar reserva |
+| `POST` | `/reservas/{reserva_id}/cancelamento` | Cancelar reserva conforme as regras de estado |
+| `POST` | `/reservas/{reserva_id}/conclusao` | Concluir reserva após o término |
+| `GET` | `/health` | Verificar o funcionamento básico da API |
+| `GET` | `/health/detalhes` | Consultar status, horário UTC e tempo de atividade |
 
-Verificar regras do Ruff:
+Na criação de uma reserva, é necessário informar `usuario_id`, `sala_id`, `inicio` e `fim`. As datas devem conter indicação de fuso horário. O sistema impede horários sobrepostos para a mesma sala e permite períodos consecutivos sem sobreposição.
 
-```bash
-python -m ruff check .
+**Exemplo de corpo JSON para `POST /reservas`:**
+
+```json
+{
+  "usuario_id": 1,
+  "sala_id": 1,
+  "inicio": "2030-01-10T14:00:00-03:00",
+  "fim": "2030-01-10T15:00:00-03:00"
+}
 ```
 
-Verificar formatação:
+Para testar a criação, cadastre primeiro um usuário e uma sala. A criação depende de ambos existirem e de a sala estar ativa.
 
-```bash
+## Testes e qualidade do código
+
+```powershell
+python -m pytest -q
+python -m ruff check .
 python -m ruff format --check .
 ```
 
-Executar testes automatizados:
+O workflow em `.github/workflows/ci.yml` executa as verificações automaticamente no GitHub Actions. Os testes utilizam bancos SQLite isolados e incluem cenários de API, persistência, transições de estado, eventos e concorrência na criação de reservas.
 
-```bash
-python -m pytest -q
-```
+## Documentação arquitetural
 
-## Organização inicial
+- [Contexto e visão geral](docs/1-contexto.md)
+- [Matriz de requisitos acadêmicos](docs/matriz-requisitos.md)
+- [Plano de testes de integração](docs/plano-testes-integracao.md)
+- [Padrão transversal: observabilidade](docs/7-transversal.md)
+- [ADR-0001 — Arquitetura monolítica modular](adrs/0001-estrutura-geral.md)
+- [ADR-0002 — Persistência SQLite](adrs/0002-persistencia-sqlite.md)
+- [ADR-0003 — Serviço de reservas e State](adrs/0003-servico-reservas-e-state.md)
+- [ADR-0004 — Observer e observabilidade](adrs/0004-observer-e-observabilidade.md)
+- [C4 — Contexto](diagrams/c4-contexto.md)
+- [C4 — Contêineres](diagrams/c4-conteineres.md)
+- [C4 — Componentes](diagrams/c4-componentes.md)
+- [Diagrama de sequência das reservas](diagrams/sequencia-reservas.md)
+- [Diagrama de classes State](diagrams/classes-state-reserva.md)
 
-- `app/`: código da aplicação
-- `tests/`: testes automatizados
-- `.github/workflows/`: integração contínua
-- `pyproject.toml`: configuração do Ruff e Pytest
-- `requirements.txt`: dependências do projeto
+## Organização e colaboração
 
-## Desenvolvimento colaborativo
+O desenvolvimento é realizado por **cinco integrantes**, com responsabilidades distribuídas entre arquitetura e integração, persistência e cadastros, reservas e State, Strategy e SOLID, e Observer e observabilidade.
 
-As alterações serão desenvolvidas em branches específicas e
-integradas ao `main` por Pull Requests revisados.
+O trabalho é acompanhado por Issues e Pull Requests no GitHub. As alterações são desenvolvidas em branches específicas, revisadas e integradas à `main`.
 
-## Integrantes
+## Situação do projeto
 
-A definir.
+**Atualizado em 30/11/2026.** A API, a persistência SQLite, os cadastros, o serviço de reservas, o padrão State, o publicador Observer, o logging JSON, os health checks e os diagramas arquiteturais estão integrados à `main`.
 
-## Status
+**Pendências principais:** políticas concretas Strategy, evidências completas dos princípios SOLID, registro do observador de notificações internas na configuração da API e revisão acadêmica final (atributos de qualidade, evidências e documentação complementar).
 
-Estrutura inicial em desenvolvimento.
-
-A implementação das reservas, regras de negócio, padrões GoF,
-ADRs e diagramas será realizada nas próximas etapas.
+O projeto tem finalidade acadêmica e não deve ser tratado como um serviço pronto para produção.
